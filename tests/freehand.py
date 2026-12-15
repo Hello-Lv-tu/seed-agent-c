@@ -178,7 +178,7 @@ def smoke(folder, paper):
         assert len(turns)==5 and report["status"]=="done" and report["edits"]==2 and report["reverts"]==1
 
 
-def trial(out, name, paper):
+def trial(out, name, paper, *, job=None, send=relay):
     lang, mode = name.split("-")
     folder = out/name
     folder.mkdir()
@@ -187,8 +187,8 @@ def trial(out, name, paper):
     with workspace(history=True) as root:
         source = configure(root, lang, mode)
         original = source.read_bytes()
-        install(root, request(path), paper)
-        result = session(root,folder,relay,int(os.getenv("SEED_TRIAL_SECONDS","420")))
+        install(root, job or request(path), paper)
+        result = session(root,folder,send,int(os.getenv("SEED_TRIAL_SECONDS","420")))
         result["agent_s"] = round(time.monotonic()-start,2)
         snap = sp.run(["bash","tests/sandbox.sh",root,"snapshot",path],capture_output=True,timeout=25)
         valid = snap.returncode == 0 and 0 < len(snap.stdout) < 524288

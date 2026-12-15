@@ -1,0 +1,1974 @@
+{
+  "plan": {
+    "model": "deepseek-v4.1-flash",
+    "revision": "a5e3ebefb17393649549ff855551e4fd74bccadc",
+    "repeats": 5,
+    "slots": 6,
+    "seconds": 420
+  },
+  "pairs": [
+    {
+      "scenario": "py-full",
+      "repeat": 1,
+      "normalized_sha256": "f1f65e7d634e1bb15dcb242cd838a630a6ce1108058663c68518fdf7f31f363c",
+      "start_gap_ms": 0.41,
+      "plain": {
+        "status": "done",
+        "requests": 8,
+        "tools": 7,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 41671,
+        "hit": 31360,
+        "completion": 2612,
+        "peak": 9373,
+        "api_s": 42.3,
+        "tool_s": 55.13,
+        "tool_bytes": 22459,
+        "estimated_usd": 0.003208,
+        "miss": 10311,
+        "agent_s": 98.22,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            32.977
+          ],
+          [
+            931,
+            931,
+            0,
+            21.808
+          ]
+        ],
+        "passed": true,
+        "wall_s": 120.01,
+        "calls": 7,
+        "filled": 0,
+        "invalid": 0,
+        "first": 734,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 5,
+        "tools": 4,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 14234,
+        "hit": 10112,
+        "completion": 1794,
+        "peak": 4706,
+        "api_s": 24.88,
+        "tool_s": 73.56,
+        "tool_bytes": 7483,
+        "estimated_usd": 0.001725,
+        "miss": 4122,
+        "agent_s": 99.25,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            34.126
+          ],
+          [
+            931,
+            931,
+            2,
+            15.999
+          ],
+          [
+            931,
+            931,
+            0,
+            23.068
+          ]
+        ],
+        "passed": true,
+        "wall_s": 121.0,
+        "calls": 4,
+        "filled": 4,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-full",
+      "repeat": 2,
+      "normalized_sha256": "19162b62de2bb5be44adb9466b648e093251eba8c18369f2e77e1bae53db04e5",
+      "start_gap_ms": 0.09,
+      "plain": {
+        "status": "done",
+        "requests": 5,
+        "tools": 4,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 14593,
+        "hit": 11264,
+        "completion": 1852,
+        "peak": 4993,
+        "api_s": 24.59,
+        "tool_s": 69.07,
+        "tool_bytes": 9265,
+        "estimated_usd": 0.001645,
+        "miss": 3329,
+        "agent_s": 93.93,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            14.416
+          ],
+          [
+            931,
+            931,
+            2,
+            26.205
+          ],
+          [
+            931,
+            931,
+            0,
+            27.909
+          ]
+        ],
+        "passed": true,
+        "wall_s": 116.76,
+        "calls": 4,
+        "filled": 0,
+        "invalid": 0,
+        "first": 734,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 8,
+        "tools": 7,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 53298,
+        "hit": 43264,
+        "completion": 2582,
+        "peak": 12538,
+        "api_s": 36.89,
+        "tool_s": 44.72,
+        "tool_bytes": 33378,
+        "estimated_usd": 0.003184,
+        "miss": 10034,
+        "agent_s": 81.88,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            16.999
+          ],
+          [
+            931,
+            931,
+            0,
+            27.215
+          ]
+        ],
+        "passed": true,
+        "wall_s": 103.85,
+        "calls": 7,
+        "filled": 7,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-full",
+      "repeat": 3,
+      "normalized_sha256": "38ca706e49632b6a839719c5053e98ef731d71b9997acfe8195f1d73e04c897d",
+      "start_gap_ms": 0.33,
+      "plain": {
+        "status": "done",
+        "requests": 9,
+        "tools": 13,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 61579,
+        "hit": 52480,
+        "completion": 4858,
+        "peak": 13088,
+        "api_s": 46.14,
+        "tool_s": 51.68,
+        "tool_bytes": 28454,
+        "estimated_usd": 0.004439,
+        "miss": 9099,
+        "agent_s": 98.17,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            20.411
+          ],
+          [
+            931,
+            931,
+            0,
+            29.394
+          ]
+        ],
+        "passed": true,
+        "wall_s": 134.1,
+        "calls": 13,
+        "filled": 0,
+        "invalid": 0,
+        "first": 735,
+        "multi_requests": 5,
+        "batched_tools": 5,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 5,
+        "tools": 4,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 15788,
+        "hit": 12288,
+        "completion": 1835,
+        "peak": 5280,
+        "api_s": 19.64,
+        "tool_s": 71.17,
+        "tool_bytes": 9448,
+        "estimated_usd": 0.001663,
+        "miss": 3500,
+        "agent_s": 91.14,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            17.635
+          ],
+          [
+            931,
+            931,
+            2,
+            23.624
+          ],
+          [
+            931,
+            931,
+            0,
+            29.395
+          ]
+        ],
+        "passed": true,
+        "wall_s": 125.25,
+        "calls": 4,
+        "filled": 4,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-full",
+      "repeat": 4,
+      "normalized_sha256": "1627d3147aeedd90609ae5519dfedcbf273f739459290fb2cdd0cb8929d2d4f3",
+      "start_gap_ms": 0.12,
+      "plain": {
+        "status": "done",
+        "requests": 7,
+        "tools": 6,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 42593,
+        "hit": 34048,
+        "completion": 5446,
+        "peak": 13663,
+        "api_s": 44.54,
+        "tool_s": 49.57,
+        "tool_bytes": 27382,
+        "estimated_usd": 0.004653,
+        "miss": 8545,
+        "agent_s": 94.49,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            27.158
+          ],
+          [
+            931,
+            931,
+            0,
+            21.957
+          ]
+        ],
+        "passed": true,
+        "wall_s": 119.92,
+        "calls": 6,
+        "filled": 0,
+        "invalid": 0,
+        "first": 735,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 6,
+        "tools": 8,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 32631,
+        "hit": 27520,
+        "completion": 4141,
+        "peak": 9227,
+        "api_s": 28.77,
+        "tool_s": 62.69,
+        "tool_bytes": 14148,
+        "estimated_usd": 0.003335,
+        "miss": 5111,
+        "agent_s": 91.84,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            20.849
+          ],
+          [
+            931,
+            931,
+            2,
+            19.96
+          ],
+          [
+            931,
+            931,
+            0,
+            21.4
+          ]
+        ],
+        "passed": true,
+        "wall_s": 117.57,
+        "calls": 8,
+        "filled": 8,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 2,
+        "batched_tools": 3,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-full",
+      "repeat": 5,
+      "normalized_sha256": "9b8bfe369aa054c81bae5d72d03b81159f28623fe6f727e1c2b9df3d0f010386",
+      "start_gap_ms": 0.16,
+      "plain": {
+        "status": "done",
+        "requests": 5,
+        "tools": 4,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 15412,
+        "hit": 12160,
+        "completion": 2241,
+        "peak": 5472,
+        "api_s": 20.01,
+        "tool_s": 83.02,
+        "tool_bytes": 9454,
+        "estimated_usd": 0.001869,
+        "miss": 3252,
+        "agent_s": 103.44,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            29.058
+          ],
+          [
+            931,
+            931,
+            2,
+            26.382
+          ],
+          [
+            931,
+            931,
+            0,
+            26.81
+          ]
+        ],
+        "passed": true,
+        "wall_s": 128.9,
+        "calls": 4,
+        "filled": 0,
+        "invalid": 0,
+        "first": 734,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 4,
+        "tools": 6,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 15636,
+        "hit": 10880,
+        "completion": 2172,
+        "peak": 7008,
+        "api_s": 19.93,
+        "tool_s": 60.26,
+        "tool_bytes": 13731,
+        "estimated_usd": 0.002049,
+        "miss": 4756,
+        "agent_s": 80.59,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            31.213
+          ],
+          [
+            931,
+            931,
+            0,
+            28.501
+          ]
+        ],
+        "passed": true,
+        "wall_s": 105.96,
+        "calls": 6,
+        "filled": 6,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 2,
+        "batched_tools": 3,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-seed",
+      "repeat": 1,
+      "normalized_sha256": "79098c88952a1f7bccb706af08bde04d5a910fd62b1bbfe30d047d8aa245bbce",
+      "start_gap_ms": 0.18,
+      "plain": {
+        "status": "done",
+        "requests": 8,
+        "tools": 7,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 33951,
+        "hit": 19712,
+        "completion": 2627,
+        "peak": 7692,
+        "api_s": 37.13,
+        "tool_s": 43.82,
+        "tool_bytes": 16582,
+        "estimated_usd": 0.00377,
+        "miss": 14239,
+        "agent_s": 81.78,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            35.198
+          ],
+          [
+            2,
+            931,
+            2,
+            0.465
+          ],
+          [
+            190,
+            931,
+            0,
+            0.72
+          ]
+        ],
+        "passed": true,
+        "wall_s": 104.01,
+        "calls": 7,
+        "filled": 0,
+        "invalid": 0,
+        "first": 734,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 12,
+        "tools": 11,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 109523,
+        "hit": 94976,
+        "completion": 3404,
+        "peak": 15217,
+        "api_s": 56.14,
+        "tool_s": 95.74,
+        "tool_bytes": 40827,
+        "estimated_usd": 0.004508,
+        "miss": 14547,
+        "agent_s": 152.69,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            33.411
+          ],
+          [
+            190,
+            931,
+            0,
+            0.728
+          ],
+          [
+            0,
+            931,
+            0,
+            0.267
+          ]
+        ],
+        "passed": true,
+        "wall_s": 163.4,
+        "calls": 11,
+        "filled": 11,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-seed",
+      "repeat": 2,
+      "normalized_sha256": "35faa435a3786f03a90d91b4cbb197bb9c25c914cf7e9a47cea2b05f6112cd5e",
+      "start_gap_ms": 0.22,
+      "plain": {
+        "status": "done",
+        "requests": 8,
+        "tools": 7,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 52320,
+        "hit": 44032,
+        "completion": 3245,
+        "peak": 11018,
+        "api_s": 39.19,
+        "tool_s": 37.89,
+        "tool_bytes": 25041,
+        "estimated_usd": 0.003322,
+        "miss": 8288,
+        "agent_s": 77.48,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            10.695
+          ],
+          [
+            190,
+            931,
+            0,
+            0.625
+          ]
+        ],
+        "passed": true,
+        "wall_s": 104.43,
+        "calls": 7,
+        "filled": 0,
+        "invalid": 0,
+        "first": 736,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 14,
+        "tools": 13,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 152091,
+        "hit": 138496,
+        "completion": 6891,
+        "peak": 19538,
+        "api_s": 72.72,
+        "tool_s": 71.47,
+        "tool_bytes": 40895,
+        "estimated_usd": 0.006589,
+        "miss": 13595,
+        "agent_s": 144.66,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            11.858
+          ],
+          [
+            190,
+            931,
+            0,
+            0.989
+          ]
+        ],
+        "passed": true,
+        "wall_s": 164.82,
+        "calls": 13,
+        "filled": 13,
+        "invalid": 0,
+        "first": 970,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-seed",
+      "repeat": 3,
+      "normalized_sha256": "67425e5109bbbed6f3df69791438f9f984db734a6d2a921237f28a48259462c5",
+      "start_gap_ms": 0.45,
+      "plain": {
+        "status": "done",
+        "requests": 11,
+        "tools": 10,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 80444,
+        "hit": 71040,
+        "completion": 3529,
+        "peak": 11958,
+        "api_s": 47.22,
+        "tool_s": 118.39,
+        "tool_bytes": 29292,
+        "estimated_usd": 0.00374,
+        "miss": 9404,
+        "agent_s": 166.09,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            25.741
+          ],
+          [
+            190,
+            931,
+            0,
+            1.215
+          ]
+        ],
+        "passed": true,
+        "wall_s": 190.86,
+        "calls": 10,
+        "filled": 0,
+        "invalid": 0,
+        "first": 735,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 10,
+        "tools": 9,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 80131,
+        "hit": 69632,
+        "completion": 4269,
+        "peak": 14179,
+        "api_s": 49.81,
+        "tool_s": 54.02,
+        "tool_bytes": 34414,
+        "estimated_usd": 0.004347,
+        "miss": 10499,
+        "agent_s": 104.27,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            20.947
+          ],
+          [
+            190,
+            931,
+            0,
+            1.11
+          ]
+        ],
+        "passed": true,
+        "wall_s": 139.92,
+        "calls": 9,
+        "filled": 9,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-seed",
+      "repeat": 4,
+      "normalized_sha256": "164b444679544d4e377726ec981c9ba4bcc74fc96eaae47cf1af9252f14ffa71",
+      "start_gap_ms": 0.17,
+      "plain": {
+        "status": "done",
+        "requests": 9,
+        "tools": 8,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 51213,
+        "hit": 44160,
+        "completion": 3836,
+        "peak": 10072,
+        "api_s": 36.96,
+        "tool_s": 33.27,
+        "tool_bytes": 22830,
+        "estimated_usd": 0.003491,
+        "miss": 7053,
+        "agent_s": 70.9,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            26.928
+          ],
+          [
+            2,
+            931,
+            2,
+            0.788
+          ],
+          [
+            190,
+            931,
+            0,
+            1.187
+          ]
+        ],
+        "passed": true,
+        "wall_s": 91.36,
+        "calls": 8,
+        "filled": 0,
+        "invalid": 0,
+        "first": 734,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 8,
+        "tools": 7,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 63028,
+        "hit": 52096,
+        "completion": 3534,
+        "peak": 14289,
+        "api_s": 34.67,
+        "tool_s": 72.28,
+        "tool_bytes": 36111,
+        "estimated_usd": 0.003916,
+        "miss": 10932,
+        "agent_s": 107.61,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            28.449
+          ],
+          [
+            190,
+            931,
+            0,
+            0.978
+          ]
+        ],
+        "passed": true,
+        "wall_s": 126.58,
+        "calls": 7,
+        "filled": 7,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-seed",
+      "repeat": 5,
+      "normalized_sha256": "2447928292a4fc50c176a22cbe1416669a89e091f3957dfd5d9696cf3b283332",
+      "start_gap_ms": 0.13,
+      "plain": {
+        "status": "done",
+        "requests": 13,
+        "tools": 12,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 94090,
+        "hit": 85632,
+        "completion": 5205,
+        "peak": 12825,
+        "api_s": 56.22,
+        "tool_s": 85.0,
+        "tool_bytes": 26305,
+        "estimated_usd": 0.004649,
+        "miss": 8458,
+        "agent_s": 141.69,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            23.956
+          ],
+          [
+            2,
+            931,
+            2,
+            0.757
+          ],
+          [
+            190,
+            931,
+            0,
+            1.07
+          ]
+        ],
+        "passed": true,
+        "wall_s": 168.09,
+        "calls": 12,
+        "filled": 0,
+        "invalid": 0,
+        "first": 734,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 8,
+        "tools": 7,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 56727,
+        "hit": 45696,
+        "completion": 3111,
+        "peak": 13904,
+        "api_s": 32.99,
+        "tool_s": 54.2,
+        "tool_bytes": 37223,
+        "estimated_usd": 0.003659,
+        "miss": 11031,
+        "agent_s": 87.62,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            25.907
+          ],
+          [
+            190,
+            931,
+            0,
+            1.318
+          ]
+        ],
+        "passed": true,
+        "wall_s": 114.69,
+        "calls": 7,
+        "filled": 7,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-full",
+      "repeat": 1,
+      "normalized_sha256": "fff6cd4959ff067554ddc032f97564c0196d53e501b60b9a0a69bb5d3b344780",
+      "start_gap_ms": 0.09,
+      "plain": {
+        "status": "done",
+        "requests": 42,
+        "tools": 41,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 803795,
+        "hit": 754944,
+        "completion": 27964,
+        "peak": 51495,
+        "api_s": 265.32,
+        "tool_s": 66.78,
+        "tool_bytes": 61214,
+        "estimated_usd": 0.02637,
+        "miss": 48851,
+        "agent_s": 333.36,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            28.765
+          ],
+          [
+            5,
+            5,
+            0,
+            4.565
+          ]
+        ],
+        "passed": true,
+        "wall_s": 359.45,
+        "calls": 41,
+        "filled": 0,
+        "invalid": 0,
+        "first": 736,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 27,
+        "tools": 37,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 1147470,
+        "hit": 1041152,
+        "completion": 38191,
+        "peak": 80087,
+        "api_s": 271.11,
+        "tool_s": 142.01,
+        "tool_bytes": 112365,
+        "estimated_usd": 0.041987,
+        "miss": 106318,
+        "agent_s": 414.37,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            28.968
+          ],
+          [
+            5,
+            5,
+            0,
+            7.386
+          ]
+        ],
+        "passed": true,
+        "wall_s": 440.29,
+        "calls": 37,
+        "filled": 37,
+        "invalid": 0,
+        "first": 970,
+        "multi_requests": 11,
+        "batched_tools": 11,
+        "near_limit": 1,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-full",
+      "repeat": 2,
+      "normalized_sha256": "e3e686d3ff9bc0ff53da6e332bd9d7a1c272bc1760828bb702afa50f530b9a5e",
+      "start_gap_ms": 0.08,
+      "plain": {
+        "status": "done",
+        "requests": 34,
+        "tools": 33,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 1021370,
+        "hit": 971776,
+        "completion": 39072,
+        "peak": 72383,
+        "api_s": 281.44,
+        "tool_s": 83.67,
+        "tool_bytes": 88016,
+        "estimated_usd": 0.033797,
+        "miss": 49594,
+        "agent_s": 366.33,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            28.845
+          ],
+          [
+            5,
+            5,
+            1,
+            5.208
+          ],
+          [
+            5,
+            5,
+            0,
+            6.928
+          ],
+          [
+            5,
+            5,
+            0,
+            1.921
+          ]
+        ],
+        "passed": true,
+        "wall_s": 392.92,
+        "calls": 33,
+        "filled": 0,
+        "invalid": 0,
+        "first": 737,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 24,
+        "tools": 23,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 502252,
+        "hit": 453376,
+        "completion": 20360,
+        "peak": 41501,
+        "api_s": 188.13,
+        "tool_s": 63.86,
+        "tool_bytes": 61235,
+        "estimated_usd": 0.02091,
+        "miss": 48876,
+        "agent_s": 253.09,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            29.4
+          ],
+          [
+            5,
+            5,
+            0,
+            4.518
+          ]
+        ],
+        "passed": true,
+        "wall_s": 273.54,
+        "calls": 23,
+        "filled": 23,
+        "invalid": 0,
+        "first": 971,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-full",
+      "repeat": 3,
+      "normalized_sha256": "fb4d842128ed4fc3ebbc50f1ab2e2616685fc2dc22fc67ee1960230f8da70ce5",
+      "start_gap_ms": 0.2,
+      "plain": {
+        "status": "done",
+        "requests": 26,
+        "tools": 25,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 707856,
+        "hit": 670592,
+        "completion": 27113,
+        "peak": 63002,
+        "api_s": 182.04,
+        "tool_s": 59.66,
+        "tool_bytes": 100216,
+        "estimated_usd": 0.023868,
+        "miss": 37264,
+        "agent_s": 242.54,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            30.117
+          ],
+          [
+            5,
+            5,
+            0,
+            4.991
+          ]
+        ],
+        "passed": true,
+        "wall_s": 268.92,
+        "calls": 25,
+        "filled": 0,
+        "invalid": 0,
+        "first": 737,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 27,
+        "tools": 26,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 764090,
+        "hit": 727296,
+        "completion": 23046,
+        "peak": 58363,
+        "api_s": 173.88,
+        "tool_s": 144.98,
+        "tool_bytes": 95794,
+        "estimated_usd": 0.021531,
+        "miss": 36794,
+        "agent_s": 319.75,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            30.285
+          ],
+          [
+            5,
+            5,
+            0,
+            4.803
+          ]
+        ],
+        "passed": true,
+        "wall_s": 345.11,
+        "calls": 26,
+        "filled": 26,
+        "invalid": 0,
+        "first": 971,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 1,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-full",
+      "repeat": 4,
+      "normalized_sha256": "b5e77a8fe9e0277c26bd7ad15572b3575fc92cb9573fb6e4d6cbe6b40243cb82",
+      "start_gap_ms": 0.22,
+      "plain": {
+        "status": "done",
+        "requests": 48,
+        "tools": 47,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 1895121,
+        "hit": 1848192,
+        "completion": 43717,
+        "peak": 87363,
+        "api_s": 323.99,
+        "tool_s": 54.72,
+        "tool_bytes": 106179,
+        "estimated_usd": 0.038811,
+        "miss": 46929,
+        "agent_s": 379.81,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            23.469
+          ],
+          [
+            5,
+            5,
+            1,
+            4.39
+          ],
+          [
+            5,
+            5,
+            0,
+            3.475
+          ]
+        ],
+        "passed": true,
+        "wall_s": 394.61,
+        "calls": 47,
+        "filled": 0,
+        "invalid": 0,
+        "first": 737,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 21,
+        "tools": 20,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 539709,
+        "hit": 511744,
+        "completion": 30801,
+        "peak": 56831,
+        "api_s": 187.9,
+        "tool_s": 52.81,
+        "tool_bytes": 76442,
+        "estimated_usd": 0.02421,
+        "miss": 27965,
+        "agent_s": 241.39,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            23.708
+          ],
+          [
+            5,
+            5,
+            0,
+            6.554
+          ]
+        ],
+        "passed": true,
+        "wall_s": 266.45,
+        "calls": 20,
+        "filled": 20,
+        "invalid": 0,
+        "first": 971,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-full",
+      "repeat": 5,
+      "normalized_sha256": "b727a5015fff67e8f63a88c8d6307ce1e2afa9cef5537ba25d3fcff3a7c8e0c4",
+      "start_gap_ms": 0.16,
+      "plain": {
+        "status": "deadline",
+        "requests": 27,
+        "tools": 27,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 1068860,
+        "hit": 1025152,
+        "completion": 41616,
+        "peak": 83799,
+        "api_s": 248.82,
+        "tool_s": 119.44,
+        "tool_bytes": 115054,
+        "miss": 43708,
+        "agent_s": 421.11,
+        "changed": false,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            17.757
+          ]
+        ],
+        "passed": false,
+        "wall_s": 421.15,
+        "calls": 27,
+        "filled": 0,
+        "invalid": 0,
+        "first": 735,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 15,
+        "tools": 26,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 418277,
+        "hit": 374016,
+        "completion": 13437,
+        "peak": 52807,
+        "api_s": 98.78,
+        "tool_s": 116.16,
+        "tool_bytes": 110775,
+        "estimated_usd": 0.015823,
+        "miss": 44261,
+        "agent_s": 215.48,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            19.357
+          ],
+          [
+            5,
+            5,
+            0,
+            3.211
+          ],
+          [
+            5,
+            5,
+            0,
+            3.072
+          ]
+        ],
+        "passed": true,
+        "wall_s": 229.72,
+        "calls": 26,
+        "filled": 26,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 10,
+        "batched_tools": 12,
+        "near_limit": 1,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-seed",
+      "repeat": 1,
+      "normalized_sha256": "bf0ea7fc775a6b19d0e2f7bc80fa3dfb8ef630515d2bcf8823a8267c0f15a15f",
+      "start_gap_ms": 0.08,
+      "plain": {
+        "status": "done",
+        "requests": 31,
+        "tools": 30,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 794777,
+        "hit": 732928,
+        "completion": 24778,
+        "peak": 59414,
+        "api_s": 208.66,
+        "tool_s": 53.05,
+        "tool_bytes": 92105,
+        "estimated_usd": 0.026343,
+        "miss": 61849,
+        "agent_s": 262.86,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            22.771
+          ],
+          [
+            3,
+            5,
+            0,
+            3.721
+          ]
+        ],
+        "passed": true,
+        "wall_s": 282.76,
+        "calls": 30,
+        "filled": 0,
+        "invalid": 0,
+        "first": 735,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 20,
+        "tools": 30,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 540670,
+        "hit": 502912,
+        "completion": 25697,
+        "peak": 56690,
+        "api_s": 178.82,
+        "tool_s": 158.15,
+        "tool_bytes": 84576,
+        "estimated_usd": 0.022589,
+        "miss": 37758,
+        "agent_s": 338.08,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            22.576
+          ],
+          [
+            3,
+            5,
+            0,
+            4.241
+          ]
+        ],
+        "passed": true,
+        "wall_s": 364.18,
+        "calls": 30,
+        "filled": 30,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 7,
+        "batched_tools": 11,
+        "near_limit": 1,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-seed",
+      "repeat": 2,
+      "normalized_sha256": "be33f56ec82b029d75e5dcf5625dd56cd8142db9dcf0ad9554cedce7755b1ccc",
+      "start_gap_ms": 0.09,
+      "plain": {
+        "status": "done",
+        "requests": 34,
+        "tools": 33,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 1233845,
+        "hit": 1179264,
+        "completion": 35790,
+        "peak": 71097,
+        "api_s": 272.05,
+        "tool_s": 56.3,
+        "tool_bytes": 102157,
+        "estimated_usd": 0.033199,
+        "miss": 54581,
+        "agent_s": 329.62,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            27.729
+          ],
+          [
+            3,
+            5,
+            0,
+            3.915
+          ]
+        ],
+        "passed": true,
+        "wall_s": 355.41,
+        "calls": 33,
+        "filled": 0,
+        "invalid": 0,
+        "first": 734,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 21,
+        "tools": 29,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 534089,
+        "hit": 488960,
+        "completion": 23159,
+        "peak": 49014,
+        "api_s": 153.43,
+        "tool_s": 59.74,
+        "tool_bytes": 70777,
+        "estimated_usd": 0.022131,
+        "miss": 45129,
+        "agent_s": 214.27,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            22.985
+          ],
+          [
+            3,
+            5,
+            0,
+            2.915
+          ]
+        ],
+        "passed": true,
+        "wall_s": 238.89,
+        "calls": 29,
+        "filled": 29,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 9,
+        "batched_tools": 9,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-seed",
+      "repeat": 3,
+      "normalized_sha256": "c469eeeb074cbc3186409542412e4368f3b2f464bd7db0801794f7b239765140",
+      "start_gap_ms": 0.22,
+      "plain": {
+        "status": "done",
+        "requests": 27,
+        "tools": 41,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 728628,
+        "hit": 699776,
+        "completion": 28255,
+        "peak": 55079,
+        "api_s": 190.03,
+        "tool_s": 75.06,
+        "tool_bytes": 74245,
+        "estimated_usd": 0.023379,
+        "miss": 28852,
+        "agent_s": 266.03,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            21.543
+          ],
+          [
+            3,
+            5,
+            0,
+            4.081
+          ],
+          [
+            0,
+            5,
+            0,
+            0.08
+          ]
+        ],
+        "passed": true,
+        "wall_s": 288.55,
+        "calls": 41,
+        "filled": 0,
+        "invalid": 0,
+        "first": 735,
+        "multi_requests": 15,
+        "batched_tools": 15,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 23,
+        "tools": 22,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 446336,
+        "hit": 419712,
+        "completion": 15399,
+        "peak": 40662,
+        "api_s": 130.46,
+        "tool_s": 87.1,
+        "tool_bytes": 73181,
+        "estimated_usd": 0.014491,
+        "miss": 26624,
+        "agent_s": 218.33,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            21.046
+          ],
+          [
+            3,
+            5,
+            0,
+            3.995
+          ]
+        ],
+        "passed": true,
+        "wall_s": 240.6,
+        "calls": 22,
+        "filled": 22,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-seed",
+      "repeat": 4,
+      "normalized_sha256": "0222c16f57be87563268da6c3f593226b71cb1fd92829f2b7f48727d66f944c7",
+      "start_gap_ms": 0.29,
+      "plain": {
+        "status": "done",
+        "requests": 22,
+        "tools": 27,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 570407,
+        "hit": 539776,
+        "completion": 19005,
+        "peak": 48332,
+        "api_s": 144.17,
+        "tool_s": 59.27,
+        "tool_bytes": 81811,
+        "estimated_usd": 0.017616,
+        "miss": 30631,
+        "agent_s": 204.24,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            25.222
+          ],
+          [
+            3,
+            5,
+            0,
+            4.604
+          ],
+          [
+            0,
+            5,
+            0,
+            0.056
+          ]
+        ],
+        "passed": true,
+        "wall_s": 230.12,
+        "calls": 27,
+        "filled": 0,
+        "invalid": 0,
+        "first": 736,
+        "multi_requests": 6,
+        "batched_tools": 6,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 25,
+        "tools": 24,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 675570,
+        "hit": 649344,
+        "completion": 31577,
+        "peak": 55816,
+        "api_s": 214.26,
+        "tool_s": 132.52,
+        "tool_bytes": 65251,
+        "estimated_usd": 0.024829,
+        "miss": 26226,
+        "agent_s": 347.61,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            25.178
+          ],
+          [
+            3,
+            5,
+            0,
+            3.718
+          ]
+        ],
+        "passed": true,
+        "wall_s": 360.99,
+        "calls": 24,
+        "filled": 24,
+        "invalid": 0,
+        "first": 970,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-seed",
+      "repeat": 5,
+      "normalized_sha256": "75b137295ed71e1cf1be58100097490c2d4918360d96fdc71b5cc45bd363ce46",
+      "start_gap_ms": 0.17,
+      "plain": {
+        "status": "done",
+        "requests": 35,
+        "tools": 34,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 1325939,
+        "hit": 1286144,
+        "completion": 41572,
+        "peak": 78421,
+        "api_s": 266.93,
+        "tool_s": 109.61,
+        "tool_bytes": 96081,
+        "estimated_usd": 0.034772,
+        "miss": 39795,
+        "agent_s": 377.22,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            23.989
+          ],
+          [
+            3,
+            5,
+            0,
+            1.931
+          ]
+        ],
+        "passed": true,
+        "wall_s": 388.0,
+        "calls": 34,
+        "filled": 0,
+        "invalid": 0,
+        "first": 734,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "described": {
+        "status": "done",
+        "requests": 20,
+        "tools": 24,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 559816,
+        "hit": 525440,
+        "completion": 30320,
+        "peak": 63513,
+        "api_s": 175.95,
+        "tool_s": 54.83,
+        "tool_bytes": 94981,
+        "estimated_usd": 0.024927,
+        "miss": 34376,
+        "agent_s": 231.33,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            23.747
+          ],
+          [
+            3,
+            5,
+            0,
+            1.928
+          ]
+        ],
+        "passed": true,
+        "wall_s": 244.37,
+        "calls": 24,
+        "filled": 24,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 5,
+        "batched_tools": 5,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    }
+  ]
+}

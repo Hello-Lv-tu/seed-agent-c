@@ -1,0 +1,120 @@
+"""Check each matched repair and summarize prompt, cache and delivery separately."""
+from collections import Counter
+import json
+from pathlib import Path
+from statistics import median
+import sys
+
+from description import ARMS, REPEATS
+from repair import CASES
+
+SCENARIOS = ("py-full","py-seed","go-full","go-seed")
+METRICS = ("requests","tools","prompt","hit","miss","completion","peak","agent_s","wall_s",
+           "tool_s","api_s","edits","reverts","tool_bytes","multi_requests","batched_tools",
+           "http_errors","compactions","invalid","calls","filled","near_limit")
+
+
+def load_arm(folder, name):
+    path = folder/name
+    report = json.loads((path/"result.json").read_text())
+    events = [json.loads(line) for line in (path/"events.jsonl").read_text().splitlines()]
+    requests = [r for r in events if r["event"] == "request"]
+    assert report["requests"] == len(requests)
+    assert report["prompt"] == sum(r["prompt"] for r in requests)
+    assert report["hit"] == sum(r["cached"] for r in requests)
+    assert report["completion"] == sum(r["completion"] for r in requests)
+    batches = []
+    for event in events:
+        if event["event"] == "request":
+            batches.append(0)
+        elif event["event"] == "tool":
+            batches[-1] += 1
+    assert report["tools"] == sum(batches)
+    tools = [r for r in events if r["event"] == "tool"]
+    assert report["tool_bytes"] == sum(r["size"] for r in tools)
+    assert abs(report["tool_s"] - sum(r["elapsed_us"] for r in tools)/1e6) <= 0.00501
+    assert report["edits"] == sum(r["event"] == "transcript_edit" for r in events)
+    if report["status"] == "done":
+        log = (path/"acceptance.txt").read_text()
+        count = CASES[name.split("-")[0]][2]
+        if name.startswith("py"):
+            accepted = f"Ran {count} tests" in log and log.strip().endswith("OK")
+        else:
+            accepted = sum(s.startswith("ok ") for s in log.splitlines()) == count and "FAIL" not in log
+        assert report["passed"] == accepted
+    counts = json.loads((folder/"counts.json").read_text())
+    return {**report, **counts, "first":requests[0]["prompt"],
+            "multi_requests":sum(n > 1 for n in batches),
+            "batched_tools":sum(max(0, n-1) for n in batches),
+            "near_limit":sum(r["elapsed_us"] >= 89_900_000 for r in tools),
+            "compactions":sum(r["event"] == "compaction" for r in events),
+            "http_errors":sum(r["status"] != 200 for r in requests)}
+
+
+def collect(root):
+    data = {"plan":json.loads((root/"plan.json").read_text()), "pairs":[]}
+    for name in SCENARIOS:
+        for repeat in range(1,REPEATS+1):
+            folder = root/f"{name}-{repeat}"
+            starts = [json.loads((folder/a/"start.json").read_text()) for a in ARMS]
+            assert starts[0][1] == starts[1][1]
+            arms = {a:load_arm(folder/a,name) for a in ARMS}
+            data["pairs"].append(dict(scenario=name, repeat=repeat, normalized_sha256=starts[0][1],
+                                      start_gap_ms=round(abs(starts[0][0]-starts[1][0])*1000,2), **arms))
+    return data
+
+
+def summarize(pairs):
+    for arm in ARMS:
+        rows = [p[arm] for p in pairs]
+        tally = {key:sum(r[key] for r in rows) for key in
+                 ("passed","prompt","miss","completion","requests","tools","filled","calls","edits",
+                  "multi_requests","batched_tools","compactions","http_errors","invalid","near_limit")}
+        mid = {key:round(median(r[key] for r in rows),2)
+               for key in ("prompt","miss","requests","tools","agent_s","wall_s")}
+        print(arm, dict(Counter(r["status"] for r in rows)), tally, "median", mid)
+    both = [p for p in pairs if all(p[a]["passed"] for a in ARMS)]
+    for sample, fields in ((pairs, ("prompt","miss","completion","requests","tools")),
+                           (both, ("prompt","miss","agent_s","wall_s"))):
+        if not sample:
+            continue
+        diff = {key:[p["described"][key]-p["plain"][key] for p in sample] for key in fields}
+        print(len(sample), "pairs, described lower", {k:sum(x < 0 for x in v) for k,v in diff.items()})
+        print("paired median delta", {k:round(median(v),2) for k,v in diff.items()})
+
+
+def audit(data):
+    pairs = data["pairs"]
+    assert data["plan"]["repeats"] == REPEATS
+    assert len(pairs) == len(set(p["normalized_sha256"] for p in pairs)) == len(SCENARIOS)*REPEATS
+    assert {(p["scenario"],p["repeat"]) for p in pairs} == {
+        (s,i) for s in SCENARIOS for i in range(1,REPEATS+1)}
+    for p in pairs:
+        for arm in ARMS:
+            r = p[arm]
+            assert all(r[k] >= 0 for k in METRICS)
+            assert r["miss"] == r["prompt"] - r["hit"]
+            assert 0 <= r["filled"] <= r["calls"]
+            assert r["multi_requests"] <= r["batched_tools"] <= r["tools"] <= r["calls"]
+            assert r["multi_requests"] <= r["tools"] - r["batched_tools"] <= r["requests"]
+            assert r["near_limit"] <= r["tools"]
+            assert r["first"] <= r["peak"] <= r["prompt"]
+            assert not r["passed"] or (r["changed"] and r["status"] == "done")
+            assert r["agent_s"] <= r["wall_s"]
+    for name in SCENARIOS:
+        print(name)
+        summarize([p for p in pairs if p["scenario"] == name])
+    print("all")
+    summarize(pairs)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        sys.exit("audit requires assertions")
+    if len(sys.argv) == 2:
+        folder = Path(sys.argv[1])
+        data = collect(folder)
+        audit(data)
+        (folder/"report.json").write_text(json.dumps(data,indent=2)+"\n")
+    else:
+        audit(json.loads(Path("results/description.json").read_text()))

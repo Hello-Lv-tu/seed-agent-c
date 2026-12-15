@@ -4,6 +4,7 @@
 
 ## 从这里开始讨论
 
+- [命令说明的五轮对照](DESCRIPTION.md) · 公开版通过 20/20，无说明组 19/20。累计输入少 36.8%，缓存未命中少 0.3%。[逐对数据](results/description.json) · [实验源码](tests/description.py)
 - [FreeHand 与 Seed 同题实战](FREEHAND.md) · 公开版 4/4，按论文还原的接口与 Seed 各 3/4。实战中未观察到模型主动编辑上下文。[实验代码](tests/freehand.py) · [逐次数据](results/freehand.json)
 - [Seed 直接修真实项目](REPAIR.md) · 两题四个会话，三份通过全量验收，一次限时内未交付。Python 局部组少跑了测试，交付却晚了 50.50 秒。[会话统计](results/repair.json) · [实战源码](tests/repair.py)
 - [真实提交与长期复测](HISTORY.md) · Seed 在两个项目 44 个提交上做了 54 步验证。先缓存通过结果，再只回退实现，四次都重新发现了旧故障。可查看[验证源码](tools/verify.py)、[实验脚本](tests/history.py)和[逐步数据](results/history.json)。

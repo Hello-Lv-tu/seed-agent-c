@@ -148,3 +148,11 @@ freehand-live:
 .PHONY: freehand-paper
 freehand-paper:
 	python3 -B tests/freehand.py paper
+
+.PHONY: description-live
+description-live:
+	python3 -B tests/description.py
+
+.PHONY: description-check
+description-check:
+	python3 -B tests/description_report.py
