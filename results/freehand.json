@@ -1,0 +1,307 @@
+{
+  "current": {
+    "py-full": {
+      "passed": true,
+      "recheck_s": 21.97,
+      "status": "done",
+      "requests": 5,
+      "tools": 6,
+      "edits": 0,
+      "reverts": 0,
+      "mentions": 0,
+      "prompt": 21533,
+      "hit": 16896,
+      "completion": null,
+      "peak": 7506,
+      "estimated_usd": 0.002784,
+      "api_s": 26.46,
+      "tool_s": 46.75,
+      "tool_bytes": 11433,
+      "checks": null,
+      "wall_s": null,
+      "miss": 4637,
+      "agent_s": 73.21,
+      "agent_time_source": "approximate from recorded request and tool durations",
+      "acceptance": "fresh rerun on identical saved candidate",
+      "first_prompt": 968
+    },
+    "py-seed": {
+      "passed": true,
+      "recheck_s": 16.9,
+      "status": "done",
+      "requests": 12,
+      "tools": 13,
+      "edits": 0,
+      "reverts": 0,
+      "mentions": 0,
+      "prompt": 110609,
+      "hit": 87680,
+      "completion": null,
+      "peak": 26576,
+      "estimated_usd": 0.006212,
+      "api_s": 49.44,
+      "tool_s": 45.26,
+      "tool_bytes": 73949,
+      "checks": null,
+      "wall_s": null,
+      "miss": 22929,
+      "agent_s": 94.7,
+      "agent_time_source": "approximate from recorded request and tool durations",
+      "acceptance": "fresh rerun on identical saved candidate",
+      "first_prompt": 970
+    },
+    "go-full": {
+      "status": "done",
+      "requests": 23,
+      "tools": 22,
+      "edits": 0,
+      "reverts": 0,
+      "mentions": 0,
+      "prompt": 347783,
+      "hit": 328192,
+      "completion": 11935,
+      "peak": 29000,
+      "api_s": 109.75,
+      "tool_s": 29.99,
+      "tool_bytes": 45118,
+      "estimated_usd": 0.011084,
+      "miss": 19591,
+      "agent_s": 140.29,
+      "changed": true,
+      "checks": [
+        [
+          5,
+          5,
+          1,
+          10.847
+        ],
+        [
+          5,
+          5,
+          0,
+          7.739
+        ]
+      ],
+      "passed": true,
+      "wall_s": 161.94,
+      "first_prompt": 969
+    },
+    "go-seed": {
+      "status": "done",
+      "requests": 19,
+      "tools": 18,
+      "edits": 0,
+      "reverts": 0,
+      "mentions": 0,
+      "prompt": 358035,
+      "hit": 333184,
+      "completion": 12620,
+      "peak": 35398,
+      "api_s": 108.58,
+      "tool_s": 118.47,
+      "tool_bytes": 62913,
+      "estimated_usd": 0.012299,
+      "miss": 24851,
+      "agent_s": 227.58,
+      "changed": true,
+      "checks": [
+        [
+          5,
+          5,
+          1,
+          8.567
+        ],
+        [
+          3,
+          5,
+          0,
+          2.884
+        ],
+        [
+          0,
+          5,
+          0,
+          0.038
+        ]
+      ],
+      "passed": true,
+      "wall_s": 248.11,
+      "first_prompt": 970
+    }
+  },
+  "paper": {
+    "py-full": {
+      "status": "done",
+      "requests": 11,
+      "tools": 10,
+      "edits": 0,
+      "reverts": 0,
+      "mentions": 0,
+      "prompt": 70302,
+      "hit": 61440,
+      "completion": 3064,
+      "peak": 11118,
+      "api_s": 39.66,
+      "tool_s": 31.97,
+      "tool_bytes": 25703,
+      "estimated_usd": 0.003351,
+      "miss": 8862,
+      "agent_s": 71.91,
+      "changed": true,
+      "checks": [
+        [
+          931,
+          931,
+          2,
+          17.603
+        ],
+        [
+          931,
+          931,
+          0,
+          13.268
+        ]
+      ],
+      "passed": true,
+      "wall_s": 88.37,
+      "first_prompt": 735
+    },
+    "py-seed": {
+      "status": "done",
+      "requests": 12,
+      "tools": 11,
+      "edits": 0,
+      "reverts": 0,
+      "mentions": 0,
+      "prompt": 98758,
+      "hit": 89728,
+      "completion": 4558,
+      "peak": 12831,
+      "api_s": 50.41,
+      "tool_s": 153.45,
+      "tool_bytes": 27762,
+      "estimated_usd": 0.004358,
+      "miss": 9030,
+      "agent_s": 204.78,
+      "changed": true,
+      "checks": [
+        [
+          931,
+          931,
+          2,
+          52.313
+        ],
+        [
+          190,
+          931,
+          0,
+          2.036
+        ]
+      ],
+      "passed": true,
+      "wall_s": 250.63,
+      "first_prompt": 735
+    },
+    "go-full": {
+      "status": "done",
+      "requests": 25,
+      "tools": 24,
+      "edits": 0,
+      "reverts": 0,
+      "mentions": 0,
+      "prompt": 638162,
+      "hit": 606976,
+      "completion": 18772,
+      "peak": 48167,
+      "api_s": 153.38,
+      "tool_s": 129.05,
+      "tool_bytes": 78141,
+      "estimated_usd": 0.017762,
+      "miss": 31186,
+      "agent_s": 283.5,
+      "changed": true,
+      "checks": [
+        [
+          5,
+          5,
+          1,
+          28.113
+        ],
+        [
+          5,
+          5,
+          0,
+          2.709
+        ]
+      ],
+      "passed": true,
+      "wall_s": 298.3,
+      "first_prompt": 736
+    },
+    "go-seed": {
+      "status": "deadline",
+      "requests": 42,
+      "tools": 42,
+      "edits": 0,
+      "reverts": 0,
+      "mentions": 0,
+      "prompt": 2190119,
+      "hit": 2119168,
+      "completion": 36721,
+      "peak": 104966,
+      "api_s": 286.82,
+      "tool_s": 120.58,
+      "tool_bytes": 168905,
+      "miss": 70951,
+      "agent_s": 421.4,
+      "changed": false,
+      "checks": [
+        [
+          5,
+          5,
+          1,
+          19.111
+        ]
+      ],
+      "passed": false,
+      "wall_s": 421.49,
+      "first_prompt": 735
+    }
+  },
+  "excluded_py_full": {
+    "status": "no snapshot available for external verification",
+    "requests": 8,
+    "tools": 7,
+    "edits": 0,
+    "reverts": 0,
+    "mentions": 0,
+    "prompt": 40453,
+    "hit": 33664,
+    "completion": 2094,
+    "peak": 8117,
+    "api_s": 28.03,
+    "tool_s": 77.37,
+    "tool_bytes": 20405,
+    "estimated_usd": 0.002376,
+    "miss": 6789,
+    "agent_s": 106.28,
+    "changed": null,
+    "checks": [
+      [
+        931,
+        931,
+        2,
+        52.942
+      ],
+      [
+        931,
+        931,
+        0,
+        23.486
+      ]
+    ],
+    "passed": null,
+    "wall_s": 106.29,
+    "first_prompt": 735
+  }
+}

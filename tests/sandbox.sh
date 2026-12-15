@@ -14,12 +14,14 @@ case $mode in
               else exit 1; fi' _ "$3");;
     read)   action=(/usr/bin/cat -- "$3");;
     run)    action=(/bin/bash --noprofile --norc -c "$3");;
-    history) memory=3221225472
+    history|freehand) memory=3221225472
           mounts+=(--bind "$root/cache" /cache)
           if [[ -d $PWD/build/poly/tools/usr/lib/go-1.22 ]]; then
               mounts+=(--ro-bind "$PWD/build/poly/tools" /opt)
           fi
-          if [[ $2 == run ]]; then
+          if [[ $2 == freehand ]]; then
+              action=(/usr/bin/python3 -IB /task/adapter.py)
+          elif [[ $2 == run ]]; then
               action=(/bin/bash --noprofile --norc -c "$3")
           else
               action=(/bin/bash --noprofile --norc -ec "$3")
@@ -40,7 +42,8 @@ timeout_flags=()
 seconds=20
 cpu=12
 processes=128
-if [[ $mode == history ]]; then
+if [[ $mode == snapshot && -f $root/task/repair.json ]]; then processes=640; fi
+if [[ $mode == history || $mode == freehand ]]; then
     seconds=90
     cpu=60
     processes=640
@@ -50,7 +53,13 @@ if [[ $2 == run && ${SEED_LAB_BRIEF:-0} != 0 && ! -d $root/package ]]; then
     [[ -d $root/notes && ! -L $root/notes ]] || exit 2
     mounts+=(--ro-bind "$root/notes" /journal)
 fi
-exec </dev/null
+if [[ $mode == freehand ]]; then
+    # The runtime uses the pipe for model I/O. Its bash children get /dev/null.
+    [[ $3 =~ ^[1-9][0-9]{0,4}$ ]] || exit 2
+    seconds=$3
+else
+    exec </dev/null
+fi
 exec timeout "${timeout_flags[@]}" -k 2 "$seconds" prlimit --as="$memory" --cpu="$cpu" --fsize=16777216 --nproc="$processes" --core=0 -- \
     bwrap --unshare-all --unshare-user --disable-userns --die-with-parent --new-session \
     --clearenv --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv HOME /tmp \

@@ -137,3 +137,14 @@ history-check:
 .PHONY: repair-live
 repair-live: build/seed-lab
 	python3 -B tests/repair.py live
+
+.PHONY: freehand-check freehand-live
+freehand-check:
+	python3 -B tests/freehand.py check
+
+freehand-live:
+	python3 -B tests/freehand.py live
+
+.PHONY: freehand-paper
+freehand-paper:
+	python3 -B tests/freehand.py paper

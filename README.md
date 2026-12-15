@@ -4,6 +4,7 @@
 
 ## 从这里开始讨论
 
+- [FreeHand 与 Seed 同题实战](FREEHAND.md) · 公开版 4/4，按论文还原的接口与 Seed 各 3/4。实战中未观察到模型主动编辑上下文。[实验代码](tests/freehand.py) · [逐次数据](results/freehand.json)
 - [Seed 直接修真实项目](REPAIR.md) · 两题四个会话，三份通过全量验收，一次限时内未交付。Python 局部组少跑了测试，交付却晚了 50.50 秒。[会话统计](results/repair.json) · [实战源码](tests/repair.py)
 - [真实提交与长期复测](HISTORY.md) · Seed 在两个项目 44 个提交上做了 54 步验证。先缓存通过结果，再只回退实现，四次都重新发现了旧故障。可查看[验证源码](tools/verify.py)、[实验脚本](tests/history.py)和[逐步数据](results/history.json)。
 - [八种语言的复测对照](POLYGLOT.md) · 在八个开源项目的选定测试中，48 次修改与还原均与全量组结果一致，少跑了 66.2% 的测试组。首次记录依赖用时 72.24 秒，抵消了六步节约的 70.72 秒。可查看[逐步数据](results/poly)和[实验源码](tests/poly.py)。
@@ -17,7 +18,7 @@
 
 [运行指南](GUIDE.md) · [C 主循环](src/loop.c) · [模型请求](src/model.c) · [上下文](src/context.c) · [文件版本](src/versions.c) · [实验工具](tests/lab.c) · [测试依赖](tests/query.py)
 
-Linux 下可先运行 `make test`。实验沙箱使用 Bubblewrap。名称含 live 的实验调用真实模型并消耗额度。不要把敏感文件放入实验目录。报告中的本地提交编号和 build 目录用于记录实验来源，公开库从独立快照起步，不含历史日志、密钥、第三方项目副本或本地交接文件。
+Linux 下可先运行 `make test`。实验沙箱使用 Bubblewrap。名称含 live 的实验和 make freehand-paper 调用真实模型并消耗额度。不要把敏感文件放入实验目录。报告中的本地提交编号和 build 目录用于记录实验来源，公开库从独立快照起步，不含历史日志、密钥、第三方项目副本或本地交接文件。
 
 ## 仍待回答
 
