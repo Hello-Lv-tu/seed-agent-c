@@ -133,3 +133,7 @@ history-test:
 
 history-check:
 	python3 -B tests/history.py check
+
+.PHONY: repair-live
+repair-live: build/seed-lab
+	python3 -B tests/repair.py live

@@ -5,7 +5,9 @@ root=$1
 [[ $root =~ ^/tmp/seed-lab-[a-zA-Z0-9]+$ && -O $root && ! -L $root ]] || exit 2
 mounts=(--bind "$root/work" /work)
 memory=1073741824
-case $2 in
+mode=$2
+if [[ $mode == run && -f $root/task/repair.json ]]; then mode=history; fi
+case $mode in
     snapshot) action=(/bin/bash -ec 'if [[ -L $1 ]]; then exit 1
               elif [[ ! -e $1 ]]; then printf "[file missing]"
               elif [[ -f $1 ]]; then exec /usr/bin/cat -- "$1"
@@ -17,7 +19,11 @@ case $2 in
           if [[ -d $PWD/build/poly/tools/usr/lib/go-1.22 ]]; then
               mounts+=(--ro-bind "$PWD/build/poly/tools" /opt)
           fi
-          action=(/bin/bash --noprofile --norc -ec "$3");;
+          if [[ $2 == run ]]; then
+              action=(/bin/bash --noprofile --norc -c "$3")
+          else
+              action=(/bin/bash --noprofile --norc -ec "$3")
+          fi;;
     poly) memory=3221225472
           mounts+=(--ro-bind "$PWD/build/poly/tools" /opt
                    --ro-bind "$PWD/build/poly/tools/hosts" /etc/hosts
@@ -34,7 +40,7 @@ timeout_flags=()
 seconds=20
 cpu=12
 processes=128
-if [[ $2 == history ]]; then
+if [[ $mode == history ]]; then
     seconds=90
     cpu=60
     processes=640

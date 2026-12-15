@@ -74,7 +74,7 @@ class Trace(unittest.TextTestResult):
         super().stopTest(test)
 
 
-def python_tests(previous):
+def python_tests(previous, details=False):
     sys.path.insert(0, "/work")
     loader = unittest.TestLoader()
     tests = list(flatten(loader.discover(".")))
@@ -110,6 +110,9 @@ def python_tests(previous):
     failed = sorted({getattr(t, "test_case", t).id() for t,_ in result.failures+result.errors})
     if result.testsRun != len(selected) or not set(failed) <= set(ids) or result.unexpectedSuccesses:
         raise RuntimeError(stream.getvalue()[-700:])
+    if details and failed:
+        for test, message in (result.failures + result.errors)[:5]:
+            print(test, message[-1500:])
     report = dict(total=len(tests), inventory=digest(sorted(ids)), ran=result.testsRun,
                   failed=failed, skipped=sorted(t.id() for t,_ in result.skipped),
                   output_bytes=len(stream.getvalue().encode()))
@@ -158,7 +161,7 @@ def go_index():
     return signatures, graph
 
 
-def go_tests(previous):
+def go_tests(previous, details=False):
     selected = ["./..."]
     if previous is not None:
         keys, graph = go_index()
@@ -174,6 +177,8 @@ def go_tests(previous):
                 statuses[parts[1]] = parts[0]
         if not statuses or proc.returncode != int("FAIL" in statuses.values()) or proc.stderr:
             raise RuntimeError((proc.stdout[-700:], proc.stderr[-500:]))
+        if details and proc.returncode:
+            print(proc.stdout.decode(errors="replace")[-6000:])
     if previous is not None and set(statuses) != set(selected):
         raise ValueError("incomplete package results")
     inventory = keys if previous is not None else statuses

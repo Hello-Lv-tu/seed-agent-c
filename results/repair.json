@@ -1,0 +1,129 @@
+{
+  "py-full": {
+    "passed": true,
+    "changed": true,
+    "agent_s": 159.66,
+    "checks": [
+      [
+        931,
+        931,
+        2,
+        28.0
+      ],
+      [
+        931,
+        931,
+        0,
+        17.044
+      ],
+      [
+        931,
+        931,
+        0,
+        17.951
+      ]
+    ],
+    "prompt": 299981,
+    "hit": 282368,
+    "miss": 17613,
+    "completion": 12292,
+    "requests": 19,
+    "tools": 24,
+    "api_s": 95.5,
+    "peak": 27816,
+    "compact": 0,
+    "wall_s": 219.87,
+    "tool_s": 63.97,
+    "tool_bytes": 55441
+  },
+  "py-seed": {
+    "passed": true,
+    "changed": true,
+    "agent_s": 210.16,
+    "checks": [
+      [
+        931,
+        931,
+        2,
+        29.091
+      ],
+      [
+        190,
+        931,
+        0,
+        1.337
+      ],
+      [
+        0,
+        931,
+        0,
+        0.509
+      ],
+      [
+        0,
+        931,
+        0,
+        0.739
+      ]
+    ],
+    "prompt": 338837,
+    "hit": 326144,
+    "miss": 12693,
+    "completion": 12080,
+    "requests": 24,
+    "tools": 27,
+    "api_s": 112.64,
+    "peak": 21602,
+    "compact": 0,
+    "wall_s": 265.56,
+    "tool_s": 97.33,
+    "tool_bytes": 37209
+  },
+  "go-full": {
+    "passed": true,
+    "changed": true,
+    "agent_s": 401.26,
+    "checks": [
+      [
+        5,
+        5,
+        1,
+        12.992
+      ],
+      [
+        5,
+        5,
+        0,
+        1.951
+      ]
+    ],
+    "prompt": 1953016,
+    "hit": 1910912,
+    "miss": 42104,
+    "completion": 35092,
+    "requests": 51,
+    "tools": 51,
+    "api_s": 292.22,
+    "peak": 71417,
+    "compact": 0,
+    "wall_s": 409.0,
+    "tool_s": 108.83,
+    "tool_bytes": 109429
+  },
+  "go-seed": {
+    "prompt": 1505577,
+    "hit": 1469312,
+    "miss": 36265,
+    "completion": 36709,
+    "requests": 43,
+    "tools": 51,
+    "api_s": 263.71,
+    "peak": 68897,
+    "compact": 0,
+    "wall_s": 420.21,
+    "tool_s": 156.17,
+    "tool_bytes": 97047,
+    "status": "deadline; no final submission",
+    "passed": false
+  }
+}
