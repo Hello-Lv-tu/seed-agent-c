@@ -1,0 +1,35 @@
+#!/bin/bash
+# One command in a fresh namespace. Only work/ survives and is writable by the solver.
+set -euo pipefail
+root=$1
+[[ $root =~ ^/tmp/seed-lab-[a-zA-Z0-9]+$ && -O $root && ! -L $root ]] || exit 2
+mounts=(--bind "$root/work" /work)
+case $2 in
+    snapshot) action=(/bin/bash -ec 'if [[ -L $1 ]]; then exit 1
+              elif [[ ! -e $1 ]]; then printf "[file missing]"
+              elif [[ -f $1 ]]; then exec /usr/bin/cat -- "$1"
+              else exit 1; fi' _ "$3");;
+    read)   action=(/usr/bin/cat -- "$3");;
+    run)    action=(/bin/bash --noprofile --norc -c "$3");;
+    verify) [[ -d $root/package ]] || exit 2;;
+    judge)  mounts=(--ro-bind "$root/work" /work --ro-bind "$root/judge" /judge)
+            action=(/bin/bash -ec 'test -f score.c && test ! -L score.c
+                gcc -O2 -std=c17 -Wall -Werror score.c /judge/check.c -o /tmp/check
+                /tmp/check');;
+    *) exit 2;;
+esac
+timeout_flags=()
+seconds=20
+cpu=12
+if [[ -d $root/package ]]; then source tests/warehouse-box.sh; fi
+if [[ $2 == run && ${SEED_LAB_BRIEF:-0} != 0 && ! -d $root/package ]]; then
+    [[ -d $root/notes && ! -L $root/notes ]] || exit 2
+    mounts+=(--ro-bind "$root/notes" /journal)
+fi
+exec </dev/null
+exec timeout "${timeout_flags[@]}" -k 2 "$seconds" prlimit --as=1073741824 --cpu="$cpu" --fsize=16777216 --nproc=128 --core=0 -- \
+    bwrap --unshare-all --unshare-user --disable-userns --die-with-parent --new-session \
+    --clearenv --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv HOME /tmp \
+    --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --tmpfs /tmp --dev /dev --proc /proc --ro-bind "$root/task" /task "${mounts[@]}" \
+    --chdir /work -- "${action[@]}"

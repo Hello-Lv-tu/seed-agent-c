@@ -1,0 +1,32 @@
+#!/bin/bash
+set -eu
+set +x
+umask 077
+profile="${SEED_PROFILE:-$HOME/.config/seed/profile}"
+mkdir -p -- "$(dirname -- "$profile")"
+base=
+model=
+if [[ -e "$profile" ]]; then
+    [[ -f "$profile" && ! -L "$profile" ]] || exit 1
+    { read -r base; read -r model; } < "$profile"
+fi
+read -r -p "Base URL [$base] " url
+read -r -p "模型 ID [$model] " id
+base=${url:-$base}
+model=${id:-$model}
+if [[ $base != https://?* || -z $model || $base =~ [[:space:]] ]]; then
+    echo '需要 HTTPS 地址和模型 ID' >&2
+    exit 1
+fi
+IFS= read -rs -p '新 API Key（隐藏输入） ' key
+printf '\n'
+if [[ -z $key || $key =~ [[:space:]] ]]; then
+    echo '密钥为空或包含空白字符，未保存' >&2
+    exit 1
+fi
+tmp=$(mktemp -- "$profile.XXXXXX")
+trap 'rm -f -- "$tmp"' EXIT
+printf '%s\n' "$base" "$model" "$key" > "$tmp"
+unset key
+mv -T -- "$tmp" "$profile"
+echo '本地模型配置已更新'
