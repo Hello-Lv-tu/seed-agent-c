@@ -65,7 +65,7 @@ def check(folder):
     views = [e for e in events if e["event"] == "view"]
     assert [v["hidden"] for v in views] == [0,0,1,3,3]
     stats, edits = retention_stats(events)
-    assert len(edits) == 1 and edits[0]["expired"] == 2
+    assert len(edits) == 1 and edits[0]["expired"] == 2 and edits[0]["request_no"] == 4
     assert stats["rewrites"] == 2 and stats["expired_edit"] == 2 and stats["expired_once"] == 1
     assert stats["hidden"] == 7 and stats["fallback"] == 0
     print("retention: paired IDs, failed result, unchanged file, edit, fresh output and archive passed")

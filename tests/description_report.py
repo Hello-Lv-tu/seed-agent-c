@@ -23,10 +23,12 @@ def retention_stats(events):
                   rewrite_miss=0, hidden=0, saved_bytes=0,
                   input_down=0, miss_up=0, shorter_with_more_misses=0)
     previous = None
+    request_no = 0
     # Only include views whose request returned. A deadline can leave one pending.
     for i, req in enumerate(events):
         if req["event"] != "request":
             continue
+        request_no += 1
         view = events[i-1]
         assert i and view["event"] == "view"
         counts["expired_once"] += view["once"]
@@ -34,7 +36,7 @@ def retention_stats(events):
         counts["hidden"] += view["hidden"]
         counts["saved_bytes"] += view["saved_bytes"]
         if view["until_edit"]:
-            edits.append(dict(expired=view["until_edit"], once=view["once"],
+            edits.append(dict(request_no=request_no, expired=view["until_edit"], once=view["once"],
                               before_prompt=previous["prompt"], before_hit=previous["cached"],
                               after_prompt=req["prompt"], after_hit=req["cached"]))
         if view["once"] or view["until_edit"]:
@@ -125,6 +127,27 @@ def summarize(pairs, labels=ARMS):
         print("paired median delta", {k:round(median(v),2) for k,v in diff.items()})
 
 
+def retention_costs(pairs):
+    # USD per million tokens from FreeHand a5e3ebe, deepseek-v4.1-flash.
+    # Include metered responses even when a deadline prevented a final estimate.
+    def estimate(row):
+        return (0.003*row["hit"] + 0.15*row["miss"] + 0.60*row["completion"])/1_000_000
+
+    remaining = [p["retained"]["requests"] - e["request_no"] + 1
+                 for p in pairs for e in p["retained"]["edit_events"]]
+    print("requests from each edit expiry through finish, inclusive", remaining)
+    for label in RETENTION_ARMS:
+        rows = [p[label] for p in pairs]
+        delivered = sum(r["passed"] for r in rows)
+        total = sum(estimate(r) for r in rows)
+        matched = sum(estimate(p[label]) for p in pairs if all(p[a]["passed"] for a in RETENTION_ARMS))
+        print(label, "estimated USD", round(total, 6), "both passed USD", round(matched, 6))
+        if delivered:
+            print("per acceptance", round(total/delivered, 6), "USD",
+                  round(sum(r["wall_s"] for r in rows)/delivered, 2), "session seconds")
+    print("retained cheaper", sum(estimate(p["retained"]) < estimate(p["described"]) for p in pairs))
+
+
 def audit(data, labels=ARMS, repeats=REPEATS):
     pairs = data["pairs"]
     assert data["plan"]["repeats"] == repeats
@@ -147,6 +170,7 @@ def audit(data, labels=ARMS, repeats=REPEATS):
                 t = r["retention"]
                 assert sum(e["expired"] for e in r["edit_events"]) == t["expired_edit"]
                 for e in r["edit_events"]:
+                    assert 2 <= e["request_no"] <= r["requests"]
                     assert 0 <= e["before_hit"] <= e["before_prompt"] <= r["peak"]
                     assert 0 <= e["after_hit"] <= e["after_prompt"] <= r["peak"]
                 assert all(v >= 0 for k,v in t.items() if k != "saved_bytes")
@@ -162,6 +186,8 @@ def audit(data, labels=ARMS, repeats=REPEATS):
         summarize([p for p in pairs if p["scenario"] == name], labels)
     print("all")
     summarize(pairs, labels)
+    if labels == RETENTION_ARMS and data["plan"]["model"] == "deepseek-v4.1-flash":
+        retention_costs(pairs)
 
 
 if __name__ == "__main__":
