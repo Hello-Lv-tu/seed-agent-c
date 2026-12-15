@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 from queue import Empty, Queue
+import sys
 import tempfile
 from threading import Barrier
 import time
@@ -15,11 +16,18 @@ from repair import CASES, request
 
 ARMS = ("plain", "described")
 REPEATS = 5
+RETENTION_ARMS = ("described", "retained")
+RETENTION_REPEATS = 3
 
 
-def fingerprint(body, described):
+def fingerprint(body, described, retained=False):
     normalized = deepcopy(body)
     params = normalized["tools"][0]["function"]["parameters"]
+    if retained:
+        from retention import FIELD
+        if params["properties"].pop("retain") != FIELD:
+            raise ValueError("retention schema changed")
+        params["required"].remove("retain")
     if described:
         field = params["properties"].pop("description")
         if field["type"] != "string" or not field["description"]:
@@ -30,7 +38,7 @@ def fingerprint(body, described):
     return hashlib.sha256(json.dumps(normalized, sort_keys=True).encode()).hexdigest()
 
 
-def pair(root, name, repeat, cores):
+def pair(root, name, repeat, cores, arms):
     path = root/f"{name}-{repeat}"
     path.mkdir()
     job = request(CASES[name.split("-")[0]][1])
@@ -43,7 +51,8 @@ def pair(root, name, repeat, cores):
 
     def one(arm, cpu):
         os.sched_setaffinity(0, cpu)
-        described = arm == "described"
+        described = arm != "plain"
+        retained = arm == "retained"
         out = path/arm
         out.mkdir()
         counts = dict(calls=0, filled=0, invalid=0)
@@ -52,7 +61,7 @@ def pair(root, name, repeat, cores):
         def send(body, seconds):
             nonlocal start
             if start is None:
-                h[arm] = fingerprint(body, described)
+                h[arm] = fingerprint(body, described, retained)
                 gate.wait()
                 start = time.time()
                 (out/"start.json").write_text(json.dumps([start, h[arm]]))
@@ -70,7 +79,7 @@ def pair(root, name, repeat, cores):
             return status, response
 
         try:
-            result = trial(out, name, not described, job=job, send=send)
+            result = trial(out, name, not described, job=job, send=send, retention=retained)
             return result["status"]
         except Exception as exc:
             gate.abort()
@@ -79,36 +88,38 @@ def pair(root, name, repeat, cores):
             return "exception"
 
     # Swap CPU placement and launch order across repeats.
-    order = ARMS if bool(repeat % 2) == name.endswith("seed") else ARMS[::-1]
+    order = arms if bool(repeat % 2) == name.endswith("seed") else arms[::-1]
     print("start", path.name, flush=True)
     with ThreadPoolExecutor(2) as pool:
         runs = [pool.submit(one, arm, cores[i]) for i,arm in enumerate(order)]
         print("end", path.name, [f.result() for f in runs], flush=True)
 
 
-def lane(root, queue, cores):
+def lane(root, queue, cores, arms):
     while True:
         try:
             name, repeat = queue.get_nowait()
         except Empty:
             return
-        pair(root, name, repeat, cores)
+        pair(root, name, repeat, cores, arms)
 
 
-def main():
+def main(retention=False):
+    arms = RETENTION_ARMS if retention else ARMS
+    repeats = RETENTION_REPEATS if retention else REPEATS
     os.umask(0o077)
     setup()
-    root = Path(tempfile.mkdtemp(prefix="desc-",dir="build"))
+    root = Path(tempfile.mkdtemp(prefix="retain-" if retention else "desc-", dir="build"))
     print(root, flush=True)
     cpus = sorted(os.sched_getaffinity(0))
     slots = int(os.getenv("SEED_PAIR_JOBS", "6"))
     if not 2 <= slots <= 6:
         raise ValueError("SEED_PAIR_JOBS must be 2..6")
-    config = dict(model=MODEL, revision=REV, repeats=REPEATS, slots=slots,
+    config = dict(model=MODEL, revision=REV, repeats=repeats, slots=slots,
                   seconds=int(os.getenv("SEED_TRIAL_SECONDS","420")))
     (root/"plan.json").write_text(json.dumps(config))
     queues = {lang:Queue() for lang in CASES}
-    for repeat in range(1,REPEATS+1):
+    for repeat in range(1,repeats+1):
         for mode in ("seed","full"):
             for lang in queues:
                 queues[lang].put((f"{lang}-{mode}",repeat))
@@ -117,7 +128,7 @@ def main():
         for i in range(slots):
             lang = "py" if i < (2 if slots >= 4 else 1) else "go"
             cores = [[cpus[(i*4+j*2+d) % len(cpus)] for d in range(2)] for j in range(2)]
-            jobs.append(pool.submit(lane,root,queues[lang],cores))
+            jobs.append(pool.submit(lane,root,queues[lang],cores,arms))
         for job in jobs:
             job.result()
     if any(root.glob("*/*/exception.txt")):
@@ -125,4 +136,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] not in ([], ["retention"]):
+        sys.exit("usage: description.py [retention]")
+    main(bool(sys.argv[1:]))

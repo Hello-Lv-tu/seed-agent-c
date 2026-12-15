@@ -156,3 +156,14 @@ description-live:
 .PHONY: description-check
 description-check:
 	python3 -B tests/description_report.py
+
+.PHONY: retention-live retention-check
+retention-live:
+	python3 -B tests/description.py retention
+
+retention-check:
+	python3 -B tests/retention_check.py
+
+.PHONY: retention-report
+retention-report:
+	python3 -B tests/description_report.py --retention

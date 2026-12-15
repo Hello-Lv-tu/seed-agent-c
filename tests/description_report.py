@@ -1,17 +1,55 @@
 """Check each matched repair and summarize prompt, cache and delivery separately."""
+import argparse
 from collections import Counter
 import json
 from pathlib import Path
 from statistics import median
 import sys
 
-from description import ARMS, REPEATS
+from description import ARMS, REPEATS, RETENTION_ARMS, RETENTION_REPEATS
 from repair import CASES
 
 SCENARIOS = ("py-full","py-seed","go-full","go-seed")
 METRICS = ("requests","tools","prompt","hit","miss","completion","peak","agent_s","wall_s",
            "tool_s","api_s","edits","reverts","tool_bytes","multi_requests","batched_tools",
            "http_errors","compactions","invalid","calls","filled","near_limit")
+
+
+def retention_stats(events):
+    edits = []
+    modes = Counter(e["mode"] for e in events if e["event"] == "retain")
+    counts = {mode:modes[mode] for mode in ("once","until_edit","keep","fallback")}
+    counts.update(expired_once=0, expired_edit=0, rewrites=0, rewrite_prompt=0,
+                  rewrite_miss=0, hidden=0, saved_bytes=0,
+                  input_down=0, miss_up=0, shorter_with_more_misses=0)
+    previous = None
+    # Only include views whose request returned. A deadline can leave one pending.
+    for i, req in enumerate(events):
+        if req["event"] != "request":
+            continue
+        view = events[i-1]
+        assert i and view["event"] == "view"
+        counts["expired_once"] += view["once"]
+        counts["expired_edit"] += view["until_edit"]
+        counts["hidden"] += view["hidden"]
+        counts["saved_bytes"] += view["saved_bytes"]
+        if view["until_edit"]:
+            edits.append(dict(expired=view["until_edit"], once=view["once"],
+                              before_prompt=previous["prompt"], before_hit=previous["cached"],
+                              after_prompt=req["prompt"], after_hit=req["cached"]))
+        if view["once"] or view["until_edit"]:
+            counts["rewrites"] += 1
+            counts["rewrite_prompt"] += req["prompt"]
+            miss = req["prompt"] - req["cached"]
+            counts["rewrite_miss"] += miss
+            if previous and previous["status"] == req["status"] == 200:
+                shorter = req["prompt"] < previous["prompt"]
+                more_misses = miss > previous["prompt"] - previous["cached"]
+                counts["input_down"] += shorter
+                counts["miss_up"] += more_misses
+                counts["shorter_with_more_misses"] += shorter and more_misses
+        previous = req
+    return counts, edits
 
 
 def load_arm(folder, name):
@@ -43,6 +81,8 @@ def load_arm(folder, name):
             accepted = sum(s.startswith("ok ") for s in log.splitlines()) == count and "FAIL" not in log
         assert report["passed"] == accepted
     counts = json.loads((folder/"counts.json").read_text())
+    if folder.name == "retained":
+        report["retention"], report["edit_events"] = retention_stats(events)
     return {**report, **counts, "first":requests[0]["prompt"],
             "multi_requests":sum(n > 1 for n in batches),
             "batched_tools":sum(max(0, n-1) for n in batches),
@@ -51,21 +91,21 @@ def load_arm(folder, name):
             "http_errors":sum(r["status"] != 200 for r in requests)}
 
 
-def collect(root):
+def collect(root, labels=ARMS, repeats=REPEATS):
     data = {"plan":json.loads((root/"plan.json").read_text()), "pairs":[]}
     for name in SCENARIOS:
-        for repeat in range(1,REPEATS+1):
+        for repeat in range(1,repeats+1):
             folder = root/f"{name}-{repeat}"
-            starts = [json.loads((folder/a/"start.json").read_text()) for a in ARMS]
+            starts = [json.loads((folder/a/"start.json").read_text()) for a in labels]
             assert starts[0][1] == starts[1][1]
-            arms = {a:load_arm(folder/a,name) for a in ARMS}
+            arms = {a:load_arm(folder/a,name) for a in labels}
             data["pairs"].append(dict(scenario=name, repeat=repeat, normalized_sha256=starts[0][1],
                                       start_gap_ms=round(abs(starts[0][0]-starts[1][0])*1000,2), **arms))
     return data
 
 
-def summarize(pairs):
-    for arm in ARMS:
+def summarize(pairs, labels=ARMS):
+    for arm in labels:
         rows = [p[arm] for p in pairs]
         tally = {key:sum(r[key] for r in rows) for key in
                  ("passed","prompt","miss","completion","requests","tools","filled","calls","edits",
@@ -73,24 +113,26 @@ def summarize(pairs):
         mid = {key:round(median(r[key] for r in rows),2)
                for key in ("prompt","miss","requests","tools","agent_s","wall_s")}
         print(arm, dict(Counter(r["status"] for r in rows)), tally, "median", mid)
-    both = [p for p in pairs if all(p[a]["passed"] for a in ARMS)]
+        if arm == "retained":
+            print("retention", {k:sum(r["retention"][k] for r in rows) for k in rows[0]["retention"]})
+    both = [p for p in pairs if all(p[a]["passed"] for a in labels)]
     for sample, fields in ((pairs, ("prompt","miss","completion","requests","tools")),
                            (both, ("prompt","miss","agent_s","wall_s"))):
         if not sample:
             continue
-        diff = {key:[p["described"][key]-p["plain"][key] for p in sample] for key in fields}
-        print(len(sample), "pairs, described lower", {k:sum(x < 0 for x in v) for k,v in diff.items()})
+        diff = {key:[p[labels[1]][key]-p[labels[0]][key] for p in sample] for key in fields}
+        print(len(sample), f"pairs, {labels[1]} lower", {k:sum(x < 0 for x in v) for k,v in diff.items()})
         print("paired median delta", {k:round(median(v),2) for k,v in diff.items()})
 
 
-def audit(data):
+def audit(data, labels=ARMS, repeats=REPEATS):
     pairs = data["pairs"]
-    assert data["plan"]["repeats"] == REPEATS
-    assert len(pairs) == len(set(p["normalized_sha256"] for p in pairs)) == len(SCENARIOS)*REPEATS
+    assert data["plan"]["repeats"] == repeats
+    assert len(pairs) == len(set(p["normalized_sha256"] for p in pairs)) == len(SCENARIOS)*repeats
     assert {(p["scenario"],p["repeat"]) for p in pairs} == {
-        (s,i) for s in SCENARIOS for i in range(1,REPEATS+1)}
+        (s,i) for s in SCENARIOS for i in range(1,repeats+1)}
     for p in pairs:
-        for arm in ARMS:
+        for arm in labels:
             r = p[arm]
             assert all(r[k] >= 0 for k in METRICS)
             assert r["miss"] == r["prompt"] - r["hit"]
@@ -101,20 +143,39 @@ def audit(data):
             assert r["first"] <= r["peak"] <= r["prompt"]
             assert not r["passed"] or (r["changed"] and r["status"] == "done")
             assert r["agent_s"] <= r["wall_s"]
+            if arm == "retained":
+                t = r["retention"]
+                assert sum(e["expired"] for e in r["edit_events"]) == t["expired_edit"]
+                for e in r["edit_events"]:
+                    assert 0 <= e["before_hit"] <= e["before_prompt"] <= r["peak"]
+                    assert 0 <= e["after_hit"] <= e["after_prompt"] <= r["peak"]
+                assert all(v >= 0 for k,v in t.items() if k != "saved_bytes")
+                assert t["expired_once"] <= t["once"] and t["expired_edit"] <= t["until_edit"]
+                assert t["rewrites"] <= t["expired_once"] + t["expired_edit"] <= t["hidden"]
+                assert t["shorter_with_more_misses"] <= t["input_down"] <= t["rewrites"]
+                assert t["shorter_with_more_misses"] <= t["miss_up"] <= t["rewrites"]
+                assert t["rewrites"] <= r["requests"] and t["rewrite_miss"] <= r["miss"]
+                assert t["rewrite_miss"] <= t["rewrite_prompt"] <= r["prompt"]
+                assert sum(t[k] for k in ("once","until_edit","keep","fallback")) <= r["calls"]
     for name in SCENARIOS:
         print(name)
-        summarize([p for p in pairs if p["scenario"] == name])
+        summarize([p for p in pairs if p["scenario"] == name], labels)
     print("all")
-    summarize(pairs)
+    summarize(pairs, labels)
 
 
 if __name__ == "__main__":
     if not __debug__:
         sys.exit("audit requires assertions")
-    if len(sys.argv) == 2:
-        folder = Path(sys.argv[1])
-        data = collect(folder)
-        audit(data)
-        (folder/"report.json").write_text(json.dumps(data,indent=2)+"\n")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--retention", action="store_true")
+    parser.add_argument("folder", nargs="?", type=Path)
+    args = parser.parse_args()
+    labels, repeats = (RETENTION_ARMS, RETENTION_REPEATS) if args.retention else (ARMS, REPEATS)
+    if args.folder:
+        data = collect(args.folder, labels, repeats)
+        audit(data, labels, repeats)
+        (args.folder/"report.json").write_text(json.dumps(data,indent=2)+"\n")
     else:
-        audit(json.loads(Path("results/description.json").read_text()))
+        name = "retention" if args.retention else "description"
+        audit(json.loads(Path(f"results/{name}.json").read_text()), labels, repeats)

@@ -1,0 +1,1507 @@
+{
+  "plan": {
+    "model": "deepseek-v4.1-flash",
+    "revision": "a5e3ebefb17393649549ff855551e4fd74bccadc",
+    "repeats": 3,
+    "slots": 6,
+    "seconds": 420
+  },
+  "pairs": [
+    {
+      "scenario": "py-full",
+      "repeat": 1,
+      "normalized_sha256": "f8070c0db15d61986e9935b074aa70800824c3e95334099366d3cde622aefd73",
+      "start_gap_ms": 0.12,
+      "described": {
+        "status": "done",
+        "requests": 5,
+        "tools": 4,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 15378,
+        "hit": 12288,
+        "completion": 2349,
+        "peak": 5312,
+        "api_s": 24.99,
+        "tool_s": 80.33,
+        "tool_bytes": 7664,
+        "estimated_usd": 0.001909,
+        "miss": 3090,
+        "agent_s": 106.15,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            39.93
+          ],
+          [
+            931,
+            931,
+            2,
+            18.319
+          ],
+          [
+            931,
+            931,
+            0,
+            21.617
+          ]
+        ],
+        "passed": true,
+        "wall_s": 127.07,
+        "calls": 4,
+        "filled": 4,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 5,
+        "tools": 4,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 14046,
+        "hit": 8960,
+        "completion": 2216,
+        "peak": 5029,
+        "api_s": 22.77,
+        "tool_s": 78.29,
+        "tool_bytes": 8250,
+        "estimated_usd": 0.002119,
+        "miss": 5086,
+        "agent_s": 101.9,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            37.646
+          ],
+          [
+            931,
+            931,
+            2,
+            16.653
+          ],
+          [
+            931,
+            931,
+            0,
+            23.602
+          ]
+        ],
+        "passed": true,
+        "wall_s": 122.96,
+        "retention": {
+          "once": 0,
+          "until_edit": 4,
+          "keep": 0,
+          "fallback": 0,
+          "expired_once": 0,
+          "expired_edit": 3,
+          "rewrites": 1,
+          "rewrite_prompt": 3193,
+          "rewrite_miss": 2169,
+          "hidden": 3,
+          "saved_bytes": 8068,
+          "input_down": 1,
+          "miss_up": 1,
+          "shorter_with_more_misses": 1
+        },
+        "edit_events": [
+          {
+            "expired": 3,
+            "once": 0,
+            "before_prompt": 5029,
+            "before_hit": 4608,
+            "after_prompt": 3193,
+            "after_hit": 1024
+          }
+        ],
+        "calls": 4,
+        "filled": 4,
+        "invalid": 0,
+        "first": 1062,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-full",
+      "repeat": 2,
+      "normalized_sha256": "93e98ed0b47739e078ac0bf6530f6410edadee6a97e8e1cb70be9da57ab665e0",
+      "start_gap_ms": 0.13,
+      "described": {
+        "status": "done",
+        "requests": 9,
+        "tools": 8,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 57433,
+        "hit": 46976,
+        "completion": 2516,
+        "peak": 12706,
+        "api_s": 32.76,
+        "tool_s": 46.78,
+        "tool_bytes": 33903,
+        "estimated_usd": 0.003219,
+        "miss": 10457,
+        "agent_s": 79.86,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            20.456
+          ],
+          [
+            931,
+            931,
+            0,
+            25.462
+          ]
+        ],
+        "passed": true,
+        "wall_s": 100.32,
+        "calls": 8,
+        "filled": 8,
+        "invalid": 0,
+        "first": 970,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 6,
+        "tools": 5,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 25956,
+        "hit": 20864,
+        "completion": 2715,
+        "peak": 7945,
+        "api_s": 25.49,
+        "tool_s": 58.47,
+        "tool_bytes": 16441,
+        "estimated_usd": 0.002456,
+        "miss": 5092,
+        "agent_s": 84.27,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            18.945
+          ],
+          [
+            931,
+            931,
+            2,
+            20.875
+          ],
+          [
+            931,
+            931,
+            0,
+            18.176
+          ]
+        ],
+        "passed": true,
+        "wall_s": 104.02,
+        "retention": {
+          "once": 0,
+          "until_edit": 0,
+          "keep": 5,
+          "fallback": 0,
+          "expired_once": 0,
+          "expired_edit": 0,
+          "rewrites": 0,
+          "rewrite_prompt": 0,
+          "rewrite_miss": 0,
+          "hidden": 0,
+          "saved_bytes": 0,
+          "input_down": 0,
+          "miss_up": 0,
+          "shorter_with_more_misses": 0
+        },
+        "edit_events": [],
+        "calls": 5,
+        "filled": 5,
+        "invalid": 0,
+        "first": 1063,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-full",
+      "repeat": 3,
+      "normalized_sha256": "f17ae43f204c6fe2c645e6fb3dac9576b32539273d01d4b16e5da54f557e3103",
+      "start_gap_ms": 0.1,
+      "described": {
+        "status": "done",
+        "requests": 5,
+        "tools": 4,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 15282,
+        "hit": 12032,
+        "completion": 1801,
+        "peak": 5043,
+        "api_s": 23.22,
+        "tool_s": 55.6,
+        "tool_bytes": 8761,
+        "estimated_usd": 0.001604,
+        "miss": 3250,
+        "agent_s": 79.08,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            18.738
+          ],
+          [
+            931,
+            931,
+            2,
+            18.038
+          ],
+          [
+            931,
+            931,
+            0,
+            18.457
+          ]
+        ],
+        "passed": true,
+        "wall_s": 112.61,
+        "calls": 4,
+        "filled": 4,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 6,
+        "tools": 5,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 27401,
+        "hit": 22400,
+        "completion": 3580,
+        "peak": 8683,
+        "api_s": 29.98,
+        "tool_s": 55.97,
+        "tool_bytes": 16308,
+        "estimated_usd": 0.002966,
+        "miss": 5001,
+        "agent_s": 86.2,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            18.64
+          ],
+          [
+            931,
+            931,
+            2,
+            17.565
+          ],
+          [
+            931,
+            931,
+            0,
+            19.387
+          ]
+        ],
+        "passed": true,
+        "wall_s": 119.47,
+        "retention": {
+          "once": 0,
+          "until_edit": 0,
+          "keep": 5,
+          "fallback": 0,
+          "expired_once": 0,
+          "expired_edit": 0,
+          "rewrites": 0,
+          "rewrite_prompt": 0,
+          "rewrite_miss": 0,
+          "hidden": 0,
+          "saved_bytes": 0,
+          "input_down": 0,
+          "miss_up": 0,
+          "shorter_with_more_misses": 0
+        },
+        "edit_events": [],
+        "calls": 5,
+        "filled": 5,
+        "invalid": 0,
+        "first": 1062,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-seed",
+      "repeat": 1,
+      "normalized_sha256": "98b62f538fa92c78a8bc7e1097a8e0f459df9abf90fcbdbc1b48272603aac8f5",
+      "start_gap_ms": 0.16,
+      "described": {
+        "status": "done",
+        "requests": 9,
+        "tools": 12,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 57877,
+        "hit": 50176,
+        "completion": 3666,
+        "peak": 10811,
+        "api_s": 41.49,
+        "tool_s": 83.93,
+        "tool_bytes": 22583,
+        "estimated_usd": 0.003504,
+        "miss": 7701,
+        "agent_s": 126.32,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            40.864
+          ],
+          [
+            190,
+            931,
+            0,
+            1.221
+          ]
+        ],
+        "passed": true,
+        "wall_s": 144.76,
+        "calls": 12,
+        "filled": 12,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 4,
+        "batched_tools": 4,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 7,
+        "tools": 6,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 23031,
+        "hit": 16640,
+        "completion": 2866,
+        "peak": 5347,
+        "api_s": 32.72,
+        "tool_s": 40.54,
+        "tool_bytes": 9185,
+        "estimated_usd": 0.002727,
+        "miss": 6391,
+        "agent_s": 74.13,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            38.478
+          ],
+          [
+            2,
+            931,
+            2,
+            0.463
+          ],
+          [
+            190,
+            931,
+            0,
+            1.003
+          ]
+        ],
+        "passed": true,
+        "wall_s": 98.07,
+        "retention": {
+          "once": 2,
+          "until_edit": 4,
+          "keep": 0,
+          "fallback": 0,
+          "expired_once": 1,
+          "expired_edit": 3,
+          "rewrites": 2,
+          "rewrite_prompt": 7796,
+          "rewrite_miss": 3060,
+          "hidden": 10,
+          "saved_bytes": 26626,
+          "input_down": 1,
+          "miss_up": 2,
+          "shorter_with_more_misses": 1
+        },
+        "edit_events": [
+          {
+            "expired": 3,
+            "once": 0,
+            "before_prompt": 5347,
+            "before_hit": 4864,
+            "after_prompt": 3588,
+            "after_hit": 1024
+          }
+        ],
+        "calls": 6,
+        "filled": 6,
+        "invalid": 0,
+        "first": 1062,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-seed",
+      "repeat": 2,
+      "normalized_sha256": "7cf48f79d9263f0ae1722946c7ecfad6a69968c8ddbb48641db458c46f68d899",
+      "start_gap_ms": 0.16,
+      "described": {
+        "status": "done",
+        "requests": 8,
+        "tools": 7,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 42421,
+        "hit": 35072,
+        "completion": 3022,
+        "peak": 9818,
+        "api_s": 31.89,
+        "tool_s": 28.43,
+        "tool_bytes": 23169,
+        "estimated_usd": 0.003021,
+        "miss": 7349,
+        "agent_s": 60.62,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            18.357
+          ],
+          [
+            2,
+            931,
+            2,
+            0.661
+          ],
+          [
+            190,
+            931,
+            0,
+            1.304
+          ],
+          [
+            0,
+            931,
+            0,
+            0.379
+          ]
+        ],
+        "passed": true,
+        "wall_s": 86.47,
+        "calls": 7,
+        "filled": 7,
+        "invalid": 0,
+        "first": 970,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 11,
+        "tools": 16,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 74350,
+        "hit": 47744,
+        "completion": 7066,
+        "peak": 12582,
+        "api_s": 53.77,
+        "tool_s": 46.96,
+        "tool_bytes": 50620,
+        "estimated_usd": 0.008373,
+        "miss": 26606,
+        "agent_s": 101.08,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            19.816
+          ],
+          [
+            190,
+            931,
+            0,
+            0.787
+          ]
+        ],
+        "passed": true,
+        "wall_s": 121.27,
+        "retention": {
+          "once": 7,
+          "until_edit": 8,
+          "keep": 1,
+          "fallback": 0,
+          "expired_once": 6,
+          "expired_edit": 6,
+          "rewrites": 6,
+          "rewrite_prompt": 42771,
+          "rewrite_miss": 19731,
+          "hidden": 56,
+          "saved_bytes": 195350,
+          "input_down": 2,
+          "miss_up": 3,
+          "shorter_with_more_misses": 0
+        },
+        "edit_events": [
+          {
+            "expired": 6,
+            "once": 0,
+            "before_prompt": 9370,
+            "before_hit": 6656,
+            "after_prompt": 10030,
+            "after_hit": 1152
+          }
+        ],
+        "calls": 16,
+        "filled": 16,
+        "invalid": 0,
+        "first": 1063,
+        "multi_requests": 6,
+        "batched_tools": 6,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "py-seed",
+      "repeat": 3,
+      "normalized_sha256": "83f49b3533d84884abbedf4e8b4ca80f71359e746beecd0ac4fc3aef4fefbf7a",
+      "start_gap_ms": 0.08,
+      "described": {
+        "status": "done",
+        "requests": 10,
+        "tools": 9,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 77939,
+        "hit": 66944,
+        "completion": 4363,
+        "peak": 14952,
+        "api_s": 45.82,
+        "tool_s": 68.58,
+        "tool_bytes": 33390,
+        "estimated_usd": 0.004468,
+        "miss": 10995,
+        "agent_s": 114.7,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            17.32
+          ],
+          [
+            190,
+            931,
+            0,
+            1.11
+          ]
+        ],
+        "passed": true,
+        "wall_s": 133.0,
+        "calls": 9,
+        "filled": 9,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 11,
+        "tools": 10,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 51833,
+        "hit": 43136,
+        "completion": 4469,
+        "peak": 6798,
+        "api_s": 52.16,
+        "tool_s": 28.05,
+        "tool_bytes": 15528,
+        "estimated_usd": 0.004116,
+        "miss": 8697,
+        "agent_s": 80.51,
+        "changed": true,
+        "checks": [
+          [
+            931,
+            931,
+            2,
+            19.439
+          ],
+          [
+            2,
+            931,
+            2,
+            0.555
+          ],
+          [
+            190,
+            931,
+            0,
+            1.144
+          ],
+          [
+            0,
+            931,
+            0,
+            0.499
+          ]
+        ],
+        "passed": true,
+        "wall_s": 114.4,
+        "retention": {
+          "once": 0,
+          "until_edit": 10,
+          "keep": 0,
+          "fallback": 0,
+          "expired_once": 0,
+          "expired_edit": 4,
+          "rewrites": 1,
+          "rewrite_prompt": 4517,
+          "rewrite_miss": 3365,
+          "hidden": 24,
+          "saved_bytes": 65064,
+          "input_down": 1,
+          "miss_up": 1,
+          "shorter_with_more_misses": 1
+        },
+        "edit_events": [
+          {
+            "expired": 4,
+            "once": 0,
+            "before_prompt": 6725,
+            "before_hit": 6272,
+            "after_prompt": 4517,
+            "after_hit": 1152
+          }
+        ],
+        "calls": 10,
+        "filled": 10,
+        "invalid": 0,
+        "first": 1061,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-full",
+      "repeat": 1,
+      "normalized_sha256": "0e0207a8d0e57de52f98a7136fd10ecd3fade301090599d323f0938bdb87b1e8",
+      "start_gap_ms": 0.26,
+      "described": {
+        "status": "done",
+        "requests": 21,
+        "tools": 20,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 566850,
+        "hit": 530944,
+        "completion": 15909,
+        "peak": 50107,
+        "api_s": 135.66,
+        "tool_s": 52.86,
+        "tool_bytes": 95780,
+        "estimated_usd": 0.016527,
+        "miss": 35906,
+        "agent_s": 189.65,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            34.447
+          ],
+          [
+            5,
+            5,
+            0,
+            3.472
+          ]
+        ],
+        "passed": true,
+        "wall_s": 213.3,
+        "calls": 20,
+        "filled": 20,
+        "invalid": 0,
+        "first": 970,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 32,
+        "tools": 38,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 770886,
+        "hit": 665600,
+        "completion": 33475,
+        "peak": 46630,
+        "api_s": 269.76,
+        "tool_s": 76.06,
+        "tool_bytes": 91467,
+        "estimated_usd": 0.037874,
+        "miss": 105286,
+        "agent_s": 347.19,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            31.272
+          ],
+          [
+            5,
+            5,
+            0,
+            5.592
+          ]
+        ],
+        "passed": true,
+        "wall_s": 373.9,
+        "retention": {
+          "once": 29,
+          "until_edit": 1,
+          "keep": 8,
+          "fallback": 0,
+          "expired_once": 29,
+          "expired_edit": 1,
+          "rewrites": 24,
+          "rewrite_prompt": 566467,
+          "rewrite_miss": 97347,
+          "hidden": 504,
+          "saved_bytes": 1259211,
+          "input_down": 3,
+          "miss_up": 14,
+          "shorter_with_more_misses": 0
+        },
+        "edit_events": [
+          {
+            "expired": 1,
+            "once": 1,
+            "before_prompt": 44656,
+            "before_hit": 44160,
+            "after_prompt": 46413,
+            "after_hit": 1024
+          }
+        ],
+        "calls": 38,
+        "filled": 38,
+        "invalid": 0,
+        "first": 1063,
+        "multi_requests": 7,
+        "batched_tools": 7,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-full",
+      "repeat": 2,
+      "normalized_sha256": "f63437f489b0dab141da6fe58ec8ee02e958456cc8e8d4cf6bdc689f59402fd2",
+      "start_gap_ms": 0.18,
+      "described": {
+        "status": "done",
+        "requests": 28,
+        "tools": 27,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 864768,
+        "hit": 828288,
+        "completion": 31174,
+        "peak": 65745,
+        "api_s": 247.02,
+        "tool_s": 66.87,
+        "tool_bytes": 97896,
+        "estimated_usd": 0.026661,
+        "miss": 36480,
+        "agent_s": 315.11,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            31.42
+          ],
+          [
+            5,
+            5,
+            0,
+            3.946
+          ]
+        ],
+        "passed": true,
+        "wall_s": 334.32,
+        "calls": 27,
+        "filled": 27,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 24,
+        "tools": 32,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 862369,
+        "hit": 805376,
+        "completion": 30450,
+        "peak": 74571,
+        "api_s": 228.88,
+        "tool_s": 45.37,
+        "tool_bytes": 122412,
+        "estimated_usd": 0.029234,
+        "miss": 56993,
+        "agent_s": 275.46,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            31.72
+          ],
+          [
+            5,
+            5,
+            0,
+            4.147
+          ]
+        ],
+        "passed": true,
+        "wall_s": 291.84,
+        "retention": {
+          "once": 3,
+          "until_edit": 0,
+          "keep": 29,
+          "fallback": 0,
+          "expired_once": 3,
+          "expired_edit": 0,
+          "rewrites": 3,
+          "rewrite_prompt": 151449,
+          "rewrite_miss": 16153,
+          "hidden": 24,
+          "saved_bytes": 1785,
+          "input_down": 0,
+          "miss_up": 3,
+          "shorter_with_more_misses": 0
+        },
+        "edit_events": [],
+        "calls": 32,
+        "filled": 32,
+        "invalid": 0,
+        "first": 1061,
+        "multi_requests": 9,
+        "batched_tools": 9,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-full",
+      "repeat": 3,
+      "normalized_sha256": "60286d0026776e12e66caf1815afa8ea418c2c89a1cfb9c7b8926a4fa6e57d66",
+      "start_gap_ms": 0.22,
+      "described": {
+        "status": "done",
+        "requests": 29,
+        "tools": 34,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 1019486,
+        "hit": 980736,
+        "completion": 43252,
+        "peak": 79642,
+        "api_s": 263.26,
+        "tool_s": 62.62,
+        "tool_bytes": 100321,
+        "estimated_usd": 0.034704,
+        "miss": 38750,
+        "agent_s": 326.58,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            25.883
+          ],
+          [
+            5,
+            5,
+            0,
+            2.772
+          ]
+        ],
+        "passed": true,
+        "wall_s": 339.61,
+        "calls": 34,
+        "filled": 34,
+        "invalid": 0,
+        "first": 967,
+        "multi_requests": 6,
+        "batched_tools": 6,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 23,
+        "tools": 26,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 550830,
+        "hit": 493952,
+        "completion": 27049,
+        "peak": 44083,
+        "api_s": 175.66,
+        "tool_s": 42.63,
+        "tool_bytes": 77797,
+        "estimated_usd": 0.02624,
+        "miss": 56878,
+        "agent_s": 218.94,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            25.888
+          ],
+          [
+            5,
+            5,
+            0,
+            2.507
+          ]
+        ],
+        "passed": true,
+        "wall_s": 230.84,
+        "retention": {
+          "once": 0,
+          "until_edit": 26,
+          "keep": 0,
+          "fallback": 0,
+          "expired_once": 0,
+          "expired_edit": 24,
+          "rewrites": 1,
+          "rewrite_prompt": 29456,
+          "rewrite_miss": 28304,
+          "hidden": 48,
+          "saved_bytes": 152936,
+          "input_down": 1,
+          "miss_up": 1,
+          "shorter_with_more_misses": 1
+        },
+        "edit_events": [
+          {
+            "expired": 24,
+            "once": 0,
+            "before_prompt": 44083,
+            "before_hit": 41344,
+            "after_prompt": 29456,
+            "after_hit": 1152
+          }
+        ],
+        "calls": 26,
+        "filled": 26,
+        "invalid": 0,
+        "first": 1060,
+        "multi_requests": 4,
+        "batched_tools": 4,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-seed",
+      "repeat": 1,
+      "normalized_sha256": "8a109a896779239f45cce987caabfd6ff0c9cc8526db3a9a9d58321f60b81ef9",
+      "start_gap_ms": 0.3,
+      "described": {
+        "status": "done",
+        "requests": 27,
+        "tools": 26,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 622690,
+        "hit": 593408,
+        "completion": 19955,
+        "peak": 47400,
+        "api_s": 180.9,
+        "tool_s": 140.97,
+        "tool_bytes": 73849,
+        "estimated_usd": 0.018144,
+        "miss": 29282,
+        "agent_s": 323.02,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            26.988
+          ],
+          [
+            3,
+            5,
+            0,
+            2.74
+          ],
+          [
+            0,
+            5,
+            0,
+            0.038
+          ]
+        ],
+        "passed": true,
+        "wall_s": 345.96,
+        "calls": 26,
+        "filled": 26,
+        "invalid": 0,
+        "first": 969,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 1,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 19,
+        "tools": 25,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 545936,
+        "hit": 495488,
+        "completion": 21450,
+        "peak": 54300,
+        "api_s": 154.87,
+        "tool_s": 68.15,
+        "tool_bytes": 105515,
+        "estimated_usd": 0.021925,
+        "miss": 50448,
+        "agent_s": 224.15,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            27.264
+          ],
+          [
+            3,
+            5,
+            0,
+            4.816
+          ],
+          [
+            0,
+            5,
+            0,
+            0.071
+          ]
+        ],
+        "passed": true,
+        "wall_s": 242.51,
+        "retention": {
+          "once": 3,
+          "until_edit": 0,
+          "keep": 22,
+          "fallback": 0,
+          "expired_once": 2,
+          "expired_edit": 0,
+          "rewrites": 2,
+          "rewrite_prompt": 103865,
+          "rewrite_miss": 16953,
+          "hidden": 7,
+          "saved_bytes": 44399,
+          "input_down": 0,
+          "miss_up": 2,
+          "shorter_with_more_misses": 0
+        },
+        "edit_events": [],
+        "calls": 25,
+        "filled": 25,
+        "invalid": 0,
+        "first": 1062,
+        "multi_requests": 7,
+        "batched_tools": 7,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-seed",
+      "repeat": 2,
+      "normalized_sha256": "1405090a64165f37788280eef1488dd187126ee3d17f39a23000f9d84d00b1b7",
+      "start_gap_ms": 0.14,
+      "described": {
+        "status": "done",
+        "requests": 22,
+        "tools": 21,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 392081,
+        "hit": 369536,
+        "completion": 15323,
+        "peak": 36415,
+        "api_s": 138.37,
+        "tool_s": 50.14,
+        "tool_bytes": 57034,
+        "estimated_usd": 0.013686,
+        "miss": 22545,
+        "agent_s": 189.62,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            25.725
+          ],
+          [
+            3,
+            5,
+            0,
+            4.431
+          ],
+          [
+            0,
+            5,
+            0,
+            0.034
+          ]
+        ],
+        "passed": true,
+        "wall_s": 213.1,
+        "calls": 21,
+        "filled": 21,
+        "invalid": 0,
+        "first": 968,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "deadline",
+        "requests": 39,
+        "tools": 40,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 676944,
+        "hit": 599936,
+        "completion": 28210,
+        "peak": 46086,
+        "api_s": 257.26,
+        "tool_s": 136.3,
+        "tool_bytes": 163490,
+        "miss": 77008,
+        "agent_s": 421.72,
+        "changed": false,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            31.192
+          ],
+          [
+            1,
+            5,
+            1,
+            0.915
+          ],
+          [
+            1,
+            5,
+            1,
+            0.919
+          ],
+          [
+            1,
+            5,
+            1,
+            1.363
+          ]
+        ],
+        "passed": false,
+        "wall_s": 421.74,
+        "retention": {
+          "once": 28,
+          "until_edit": 0,
+          "keep": 12,
+          "fallback": 0,
+          "expired_once": 27,
+          "expired_edit": 0,
+          "rewrites": 26,
+          "rewrite_prompt": 379245,
+          "rewrite_miss": 63469,
+          "hidden": 607,
+          "saved_bytes": 3301279,
+          "input_down": 6,
+          "miss_up": 16,
+          "shorter_with_more_misses": 0
+        },
+        "edit_events": [],
+        "calls": 40,
+        "filled": 40,
+        "invalid": 0,
+        "first": 1061,
+        "multi_requests": 1,
+        "batched_tools": 1,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "scenario": "go-seed",
+      "repeat": 3,
+      "normalized_sha256": "cdf12014c29e3132d2f444a31c93bc992644fd6e42a94752520646dd07cc7bfc",
+      "start_gap_ms": 0.51,
+      "described": {
+        "status": "done",
+        "requests": 30,
+        "tools": 29,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 958072,
+        "hit": 929280,
+        "completion": 51394,
+        "peak": 76794,
+        "api_s": 309.14,
+        "tool_s": 58.39,
+        "tool_bytes": 68593,
+        "estimated_usd": 0.037943,
+        "miss": 28792,
+        "agent_s": 368.1,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            25.92
+          ],
+          [
+            3,
+            5,
+            1,
+            1.633
+          ],
+          [
+            3,
+            5,
+            1,
+            1.879
+          ],
+          [
+            3,
+            5,
+            0,
+            2.529
+          ]
+        ],
+        "passed": true,
+        "wall_s": 380.15,
+        "calls": 29,
+        "filled": 29,
+        "invalid": 0,
+        "first": 970,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      },
+      "retained": {
+        "status": "done",
+        "requests": 28,
+        "tools": 27,
+        "edits": 0,
+        "reverts": 0,
+        "mentions": 0,
+        "prompt": 653018,
+        "hit": 589312,
+        "completion": 17291,
+        "peak": 49505,
+        "api_s": 162.21,
+        "tool_s": 47.65,
+        "tool_bytes": 102925,
+        "estimated_usd": 0.021695,
+        "miss": 63706,
+        "agent_s": 210.39,
+        "changed": true,
+        "checks": [
+          [
+            5,
+            5,
+            1,
+            25.902
+          ],
+          [
+            3,
+            5,
+            0,
+            1.401
+          ]
+        ],
+        "passed": true,
+        "wall_s": 221.03,
+        "retention": {
+          "once": 2,
+          "until_edit": 25,
+          "keep": 0,
+          "fallback": 0,
+          "expired_once": 2,
+          "expired_edit": 22,
+          "rewrites": 3,
+          "rewrite_prompt": 99406,
+          "rewrite_miss": 26318,
+          "hidden": 83,
+          "saved_bytes": 324934,
+          "input_down": 1,
+          "miss_up": 3,
+          "shorter_with_more_misses": 1
+        },
+        "edit_events": [
+          {
+            "expired": 22,
+            "once": 0,
+            "before_prompt": 49505,
+            "before_hit": 48896,
+            "after_prompt": 20124,
+            "after_hit": 1024
+          }
+        ],
+        "calls": 27,
+        "filled": 27,
+        "invalid": 0,
+        "first": 1063,
+        "multi_requests": 0,
+        "batched_tools": 0,
+        "near_limit": 0,
+        "compactions": 0,
+        "http_errors": 0
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ def setup():
                timeout=120, check=True)
 
 
-def install(root, job, paper):
+def install(root, job, paper, target=None):
     task = root/"task"
     (task/"job.txt").write_text(job)
     shutil.copyfile("tests/freehand_adapter.py", task/"adapter.py")
@@ -41,6 +41,9 @@ def install(root, job, paper):
     config = dict(provider="openai-chat", auth="none", model=MODEL, api_base="https://relay.invalid/v1",
                   workdir="/work", stream=False, prompt_cache_key=False, bash_timeout_s=90,
                   reasoning_effort=None, max_turns=None, paper_schema=paper)
+    if target:
+        shutil.copyfile("tests/retention.py", task/"runtime/retention.py")
+        config["retention_target"] = target
     (task/"config.json").write_text(json.dumps(config))
 
 
@@ -178,7 +181,7 @@ def smoke(folder, paper):
         assert len(turns)==5 and report["status"]=="done" and report["edits"]==2 and report["reverts"]==1
 
 
-def trial(out, name, paper, *, job=None, send=relay):
+def trial(out, name, paper, *, job=None, send=relay, retention=False):
     lang, mode = name.split("-")
     folder = out/name
     folder.mkdir()
@@ -187,7 +190,7 @@ def trial(out, name, paper, *, job=None, send=relay):
     with workspace(history=True) as root:
         source = configure(root, lang, mode)
         original = source.read_bytes()
-        install(root, job or request(path), paper)
+        install(root, job or request(path), paper, path if retention else None)
         result = session(root,folder,send,int(os.getenv("SEED_TRIAL_SECONDS","420")))
         result["agent_s"] = round(time.monotonic()-start,2)
         snap = sp.run(["bash","tests/sandbox.sh",root,"snapshot",path],capture_output=True,timeout=25)

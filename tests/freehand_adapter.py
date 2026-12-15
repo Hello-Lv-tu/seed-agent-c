@@ -15,6 +15,8 @@ def emit(event, **fields):
 
 
 def post(runtime, url, headers, body, read_stream):
+    if getattr(runtime, "retention", None):
+        emit("view", **runtime.retention.apply(body["messages"], runtime.meta["turn"]))
     emit("request", body=body)
     status, reply = json.loads(sys.stdin.readline())
     if status != 200:
@@ -23,11 +25,27 @@ def post(runtime, url, headers, body, read_stream):
 
 
 class Runner(agent.Agent):
+    retention = None
+
+    def observe(self, kind, **data):
+        if kind == "tool_end" and self.retention:
+            mode = self.retention.record(self.items[-1]["tool_call_id"], data["args"], data["result"], self.meta["turn"])
+            emit("retain", mode=mode)
+        super().observe(kind, **data)
+
     @property
     def tools(self):
         if self.cfg.get("paper_schema"):
             return agent._tool_specs(self.user)
-        return super().tools
+        tools = super().tools
+        if self.cfg.get("retention_target"):
+            from retention import FIELD, Retention
+            if self.retention is None:
+                self.retention = Retention(self.cfg["retention_target"])
+            params = tools[0]["parameters"]
+            params["properties"]["retain"] = FIELD
+            params["required"].append("retain")
+        return tools
 
     def tool_bash(self, args, k):
         start = time.monotonic()
