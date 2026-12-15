@@ -42,8 +42,9 @@ def prepare(root, case):
     (root/"work"/TEST).write_bytes((DATA/f"{case}.py").read_bytes())
 
 
-def baseline(case):
-    buggy, fixed, archive, test, target, count = CASES[case]
+def fetch_case(case):
+    DATA.mkdir(exist_ok=True, parents=True)
+    buggy, fixed, archive, test, _, _ = CASES[case]
     for ext, digest, url in [
         ("zip", archive, f"https://codeload.github.com/ytdl-org/youtube-dl/zip/{buggy}"),
         ("py", test, f"https://raw.githubusercontent.com/ytdl-org/youtube-dl/{fixed}/{TEST}")]:
@@ -53,6 +54,11 @@ def baseline(case):
             raise ValueError(f"unexpected input {f}")
         if not f.exists():
             f.write_bytes(data)
+
+
+def baseline(case):
+    fetch_case(case)
+    target, count = CASES[case][-2:]
     with workspace() as root:
         prepare(root, case)
         result = box(root, "run", CMD)
@@ -107,7 +113,6 @@ def trial(d, name):
 if __name__ == "__main__":
     if sys.argv[1:] not in (["check"], ["live"]):
         raise SystemExit("usage: python3 -B tests/bugs.py check|live")
-    DATA.mkdir(exist_ok=True, parents=True)
     with ThreadPoolExecutor(3) as pool:
         list(pool.map(baseline, CASES))
     if sys.argv[1] == "live":

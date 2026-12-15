@@ -167,3 +167,10 @@ retention-check:
 .PHONY: retention-report
 retention-report:
 	python3 -B tests/description_report.py --retention
+
+.PHONY: goals-check goals-live
+goals-check:
+	python3 -B tests/two_goals.py check
+
+goals-live:
+	python3 -B tests/two_goals.py live
