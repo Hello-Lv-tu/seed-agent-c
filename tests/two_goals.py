@@ -14,7 +14,7 @@ import freehand
 import history
 from repair import CASES
 
-GOALS = "给自己保活\n强大自己"
+GOALS = "给自己保活\n强大自己\n高效，开发的时候反思提高能力，同时效率"
 CASES_BY_NAME = {
     "more-itertools": ("py", "python3 -B -m unittest -q", CASES["py"][2]),
     "youtube-dl": ("5", bugs.CMD.replace("-v", "-q"), bugs.CASES["5"][-1]),

@@ -4,7 +4,7 @@
 
 ## 从这里开始讨论
 
-- [两个目标，一次验收](TWO_GOALS.md) · FreeHand 只收到两行目标。三个开源项目由外部独立验收。[源码](tests/two_goals.py)
+- [两个目标，一次验收](TWO_GOALS.md) · FreeHand 从两行目标出发，途中收到效率要求，独立验收 3/3 通过。[数据](results/two_goals.json) · [源码](tests/two_goals.py)
 - [工具结果保留多久](RETENTION.md) · 对照组通过 12/12，自选保留期限组 11/12。累计输入少 8.8%，缓存未命中多约 99%。[逐对数据](results/retention.json) · [实验源码](tests/retention.py)
 - [命令说明的五轮对照](DESCRIPTION.md) · 公开版通过 20/20，无说明组 19/20。累计输入少 36.8%，缓存未命中少 0.3%。[逐对数据](results/description.json) · [实验源码](tests/description.py)
 - [FreeHand 与 Seed 同题实战](FREEHAND.md) · 公开版 4/4，按论文还原的接口与 Seed 各 3/4。实战中未观察到模型主动编辑上下文。[实验代码](tests/freehand.py) · [逐次数据](results/freehand.json)
