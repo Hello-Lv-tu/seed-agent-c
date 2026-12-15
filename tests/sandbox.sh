@@ -12,6 +12,12 @@ case $2 in
               else exit 1; fi' _ "$3");;
     read)   action=(/usr/bin/cat -- "$3");;
     run)    action=(/bin/bash --noprofile --norc -c "$3");;
+    history) memory=3221225472
+          mounts+=(--bind "$root/cache" /cache)
+          if [[ -d $PWD/build/poly/tools/usr/lib/go-1.22 ]]; then
+              mounts+=(--ro-bind "$PWD/build/poly/tools" /opt)
+          fi
+          action=(/bin/bash --noprofile --norc -ec "$3");;
     poly) memory=3221225472
           mounts+=(--ro-bind "$PWD/build/poly/tools" /opt
                    --ro-bind "$PWD/build/poly/tools/hosts" /etc/hosts
@@ -27,13 +33,19 @@ esac
 timeout_flags=()
 seconds=20
 cpu=12
+processes=128
+if [[ $2 == history ]]; then
+    seconds=90
+    cpu=60
+    processes=640
+fi
 if [[ -d $root/package ]]; then source tests/warehouse-box.sh; fi
 if [[ $2 == run && ${SEED_LAB_BRIEF:-0} != 0 && ! -d $root/package ]]; then
     [[ -d $root/notes && ! -L $root/notes ]] || exit 2
     mounts+=(--ro-bind "$root/notes" /journal)
 fi
 exec </dev/null
-exec timeout "${timeout_flags[@]}" -k 2 "$seconds" prlimit --as="$memory" --cpu="$cpu" --fsize=16777216 --nproc=128 --core=0 -- \
+exec timeout "${timeout_flags[@]}" -k 2 "$seconds" prlimit --as="$memory" --cpu="$cpu" --fsize=16777216 --nproc="$processes" --core=0 -- \
     bwrap --unshare-all --unshare-user --disable-userns --die-with-parent --new-session \
     --clearenv --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv HOME /tmp \
     --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \

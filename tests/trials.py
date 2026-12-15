@@ -12,12 +12,14 @@ from contextlib import contextmanager
 
 
 @contextmanager
-def workspace():
+def workspace(*, history=False):
     root = Path(sp.check_output(["mktemp", "-d", "/tmp/seed-lab-XXXXXXXX"], text=True).strip())
     try:
         for d in ("work", "task", "judge", "notes"):
             (root / d).mkdir()
-        if box(root, "run", "test -w /work && test ! -e /judge").returncode:
+        if history:
+            (root / "cache").mkdir()
+        if box(root, "history" if history else "run", "test -w /work && test ! -e /judge").returncode:
             raise RuntimeError("sandbox self-test failed")
         yield root
     finally:

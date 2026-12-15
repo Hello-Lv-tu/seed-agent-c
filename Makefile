@@ -123,3 +123,13 @@ poly-setup:
 
 poly-test:
 	python3 -B tests/poly.py ts cpp go js rs c java py
+
+.PHONY: history-setup history-test history-check
+history-setup:
+	python3 -B tests/history.py setup
+
+history-test:
+	python3 -B tests/history.py
+
+history-check:
+	python3 -B tests/history.py check
