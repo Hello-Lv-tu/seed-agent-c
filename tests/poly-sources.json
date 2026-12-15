@@ -1,0 +1,90 @@
+{
+  "java.zip": [
+    "https://codeload.github.com/apache/commons-codec/zip/refs/tags/rel/commons-codec-1.15",
+    "423052a2d22330aa59e7781f030e0f726cc2e628b520325d9b5abf042410e101"
+  ],
+  "cpp.zip": [
+    "https://codeload.github.com/Tencent/rapidjson/zip/refs/tags/v1.1.0",
+    "8e00c38829d6785a2dfb951bb87c6974fa07dfe488aa5b25deec4b8bc0f6a3ab"
+  ],
+  "c.zip": [
+    "https://codeload.github.com/DaveGamble/cJSON/zip/refs/tags/v1.7.18",
+    "cc6d93cc3b659037c34193ecc7be5a874a18c2ac67b24efe82db6a759b486b5d"
+  ],
+  "rs.zip": [
+    "https://codeload.github.com/dtolnay/semver/zip/refs/tags/1.0.23",
+    "bc26380a1cedc57eaa9faba81af41608700d078d9b6fe563efe4927d7e5401c0"
+  ],
+  "ts.zip": [
+    "https://codeload.github.com/date-fns/date-fns/zip/refs/tags/v3.6.0",
+    "528a2dee4baf65f8808c4005a267aca51009bb6316edbb32c08bfea50250d900"
+  ],
+  "js.zip": [
+    "https://codeload.github.com/jashkenas/underscore/zip/refs/tags/1.13.7",
+    "ad70598a18de8e7de1a405e839ab538fe68fe06afb3cdbb194f99ee401fde090"
+  ],
+  "go.zip": [
+    "https://codeload.github.com/gofrs/uuid/zip/refs/tags/v4.4.0",
+    "1209b83c80e2029192c343d654ef8611f8ad75b82829b981a375d7eacdac9cac"
+  ],
+  "py.zip": [
+    "https://codeload.github.com/more-itertools/more-itertools/zip/refs/tags/v10.2.0",
+    "64bc8b7cb4b00333fd4f4842db0b005ff6b2e4b4296ec850fc89b4d5dfdf4716"
+  ],
+  "debs/golang-1.22-go.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/main/g/golang-1.22/golang-1.22-go_1.22.2-2ubuntu0.5_amd64.deb",
+    "f01a9514b5055f25fa13cebdcf9e0f3306fc2061da5879bae55f3b7cd8dd125e"
+  ],
+  "debs/golang-1.22-src.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/main/g/golang-1.22/golang-1.22-src_1.22.2-2ubuntu0.5_all.deb",
+    "50cc678f435130bfb01b0710ca33774dd7579cf56b5a6640d95d5937c48e63ff"
+  ],
+  "debs/googletest.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/universe/g/googletest/googletest_1.14.0-1_all.deb",
+    "196b763a2539c117ee2bbd5878ffa33b00ce8017ca6b63b89245b74c8889f1d1"
+  ],
+  "debs/junit4.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/universe/j/junit4/junit4_4.13.2-4_all.deb",
+    "e297b3d35cb826207d2da0777d41bf37f765e1b4c70976802d45867088b3e3ca"
+  ],
+  "debs/libcommons-lang3-java.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/universe/libc/libcommons-lang3-java/libcommons-lang3-java_3.14.0-1_all.deb",
+    "7ce89966efba0afd182f1c46da8a4064b404ba661a94b47dbd1d294849b42fc2"
+  ],
+  "debs/libhamcrest-java.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/universe/libh/libhamcrest-java/libhamcrest-java_2.2-2_all.deb",
+    "0d446ae83cf6e3fe18f290b26e64d97f2f82b2d31ba5d810687050071f43ef15"
+  ],
+  "debs/libllvm17t64.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/main/l/llvm-toolchain-17/libllvm17t64_17.0.6-9ubuntu1_amd64.deb",
+    "1863b5459ca4a6691f5e039e76157f074ee08b48176267642ee4dfea065f5db4"
+  ],
+  "debs/libstd-rust-1.75.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/main/r/rustc/libstd-rust-1.75_1.75.0+dfsg0ubuntu1-0ubuntu7.4_amd64.deb",
+    "9a617c40f75ee3a8785ec85f7d96a9666c4857a4f387c58333f607c535adc3f2"
+  ],
+  "debs/libstd-rust-dev.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/main/r/rustc/libstd-rust-dev_1.75.0+dfsg0ubuntu1-0ubuntu7.4_amd64.deb",
+    "b4311b522ad4bbf6a31d0a435fc353ced2083f001f81f7d36aa61d699c4f568f"
+  ],
+  "debs/openjdk-17-jdk-headless.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/main/o/openjdk-17/openjdk-17-jdk-headless_17.0.21.1+2-1~24.04.1_amd64.deb",
+    "288c75d61943a1d7284868fae125118aa4b25c31294f090e209f4b0c614f2719"
+  ],
+  "debs/openjdk-17-jre-headless.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/main/o/openjdk-17/openjdk-17-jre-headless_17.0.21.1+2-1~24.04.1_amd64.deb",
+    "e7c01b78a2cbbafbb2f7ca9e03b85b4553db2c090ccb3175d8aff00ea47a2d63"
+  ],
+  "debs/rustc.deb": [
+    "https://archive.ubuntu.com/ubuntu/pool/main/r/rustc/rustc_1.75.0+dfsg0ubuntu1-0ubuntu7.4_amd64.deb",
+    "3a93935dacc3f6d6b85160506dadeedc0cfd311d83313f9e1f5135a065184449"
+  ],
+  "node.tgz": [
+    "https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-20.19.0.tgz",
+    "9462894971b3399482497c2cd667950cee586eceff2f308115f2573327403395"
+  ],
+  "npm.tgz": [
+    "https://registry.npmjs.org/npm/-/npm-10.8.2.tgz",
+    "c8c61ba0fa0ab3b5120efd5ba97fdaf0e0b495eef647a97c4413919eda0a878b"
+  ]
+}

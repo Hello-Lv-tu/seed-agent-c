@@ -1,0 +1,211 @@
+{
+  "groups": {
+    "more.ChunkedTests": 6,
+    "more.FirstTests": 4,
+    "more.LastTests": 3,
+    "more.WindowedTests": 6,
+    "more.SplitAtTests": 4,
+    "more.DivideTest": 3,
+    "recipes.TakeTests": 4,
+    "recipes.NthTests": 3,
+    "recipes.PairwiseTests": 2,
+    "recipes.GrouperTests": 6,
+    "recipes.UniqueEverseenTests": 4,
+    "recipes.FlattenTests": 2
+  },
+  "dependencies": {
+    "more.ChunkedTests": [
+      0
+    ],
+    "more.FirstTests": [
+      1
+    ],
+    "more.LastTests": [],
+    "more.WindowedTests": [],
+    "more.SplitAtTests": [],
+    "more.DivideTest": [],
+    "recipes.TakeTests": [
+      0
+    ],
+    "recipes.NthTests": [],
+    "recipes.PairwiseTests": [],
+    "recipes.GrouperTests": [],
+    "recipes.UniqueEverseenTests": [],
+    "recipes.FlattenTests": []
+  },
+  "trace_s": 3.171,
+  "probe_build_s": 0.023,
+  "rows": [
+    {
+      "mask": 0,
+      "changed": 0,
+      "selected": [
+        "more.ChunkedTests",
+        "more.FirstTests",
+        "more.LastTests",
+        "more.WindowedTests",
+        "more.SplitAtTests",
+        "more.DivideTest",
+        "recipes.TakeTests",
+        "recipes.NthTests",
+        "recipes.PairwiseTests",
+        "recipes.GrouperTests",
+        "recipes.UniqueEverseenTests",
+        "recipes.FlattenTests"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.017,
+      "full_s": 2.723,
+      "selected_s": 2.919,
+      "full_bytes": 5475,
+      "selected_bytes": 5475
+    },
+    {
+      "mask": 1,
+      "changed": 1,
+      "selected": [
+        "more.ChunkedTests",
+        "recipes.TakeTests"
+      ],
+      "full": [
+        "more.ChunkedTests",
+        "recipes.TakeTests"
+      ],
+      "selected_failed": [
+        "more.ChunkedTests",
+        "recipes.TakeTests"
+      ],
+      "reused_result": [
+        "more.ChunkedTests",
+        "recipes.TakeTests"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.018,
+      "full_s": 2.793,
+      "selected_s": 0.524,
+      "full_bytes": 10089,
+      "selected_bytes": 6061
+    },
+    {
+      "mask": 3,
+      "changed": 2,
+      "selected": [
+        "more.FirstTests"
+      ],
+      "full": [
+        "more.ChunkedTests",
+        "more.FirstTests",
+        "recipes.TakeTests"
+      ],
+      "selected_failed": [
+        "more.FirstTests"
+      ],
+      "reused_result": [
+        "more.ChunkedTests",
+        "more.FirstTests",
+        "recipes.TakeTests"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.017,
+      "full_s": 3.093,
+      "selected_s": 0.346,
+      "full_bytes": 10835,
+      "selected_bytes": 1074
+    },
+    {
+      "mask": 2,
+      "changed": 1,
+      "selected": [
+        "more.ChunkedTests",
+        "recipes.TakeTests"
+      ],
+      "full": [
+        "more.FirstTests"
+      ],
+      "selected_failed": [],
+      "reused_result": [
+        "more.FirstTests"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.023,
+      "full_s": 2.943,
+      "selected_s": 0.578,
+      "full_bytes": 6221,
+      "selected_bytes": 1447
+    },
+    {
+      "mask": 0,
+      "changed": 2,
+      "selected": [
+        "more.FirstTests"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.014,
+      "full_s": 2.933,
+      "selected_s": 0.261,
+      "full_bytes": 5475,
+      "selected_bytes": 328
+    },
+    {
+      "mask": 3,
+      "changed": 3,
+      "selected": [
+        "more.ChunkedTests",
+        "more.FirstTests",
+        "recipes.TakeTests"
+      ],
+      "full": [
+        "more.ChunkedTests",
+        "more.FirstTests",
+        "recipes.TakeTests"
+      ],
+      "selected_failed": [
+        "more.ChunkedTests",
+        "more.FirstTests",
+        "recipes.TakeTests"
+      ],
+      "reused_result": [
+        "more.ChunkedTests",
+        "more.FirstTests",
+        "recipes.TakeTests"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.014,
+      "full_s": 2.474,
+      "selected_s": 0.69,
+      "full_bytes": 10835,
+      "selected_bytes": 7135
+    },
+    {
+      "mask": 0,
+      "changed": 3,
+      "selected": [
+        "more.ChunkedTests",
+        "more.FirstTests",
+        "recipes.TakeTests"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.012,
+      "full_s": 2.463,
+      "selected_s": 0.621,
+      "full_bytes": 5475,
+      "selected_bytes": 1775
+    }
+  ]
+}

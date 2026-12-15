@@ -1,0 +1,274 @@
+{
+  "groups": {
+    "parse_number": 5,
+    "parse_array": 4,
+    "parse_object": 4,
+    "parse_string": 6,
+    "parse_value": 7,
+    "print_array": 3,
+    "print_number": 6,
+    "print_string": 3,
+    "print_value": 7,
+    "compare_tests": 10,
+    "minify_tests": 7,
+    "old_utils_tests": 5,
+    "misc_utils_tests": 1
+  },
+  "dependencies": {
+    "parse_number": [
+      0
+    ],
+    "parse_array": [
+      0
+    ],
+    "parse_object": [
+      0
+    ],
+    "parse_string": [],
+    "parse_value": [
+      0
+    ],
+    "print_array": [
+      0
+    ],
+    "print_number": [],
+    "print_string": [],
+    "print_value": [
+      0
+    ],
+    "compare_tests": [
+      0
+    ],
+    "minify_tests": [],
+    "old_utils_tests": [
+      0,
+      1
+    ],
+    "misc_utils_tests": [
+      1
+    ]
+  },
+  "trace_s": 0.247,
+  "probe_build_s": 4.846,
+  "rows": [
+    {
+      "mask": 0,
+      "changed": 0,
+      "selected": [
+        "parse_number",
+        "parse_array",
+        "parse_object",
+        "parse_string",
+        "parse_value",
+        "print_array",
+        "print_number",
+        "print_string",
+        "print_value",
+        "compare_tests",
+        "minify_tests",
+        "old_utils_tests",
+        "misc_utils_tests"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 4.861,
+      "full_s": 0.209,
+      "selected_s": 0.208,
+      "full_bytes": 5407,
+      "selected_bytes": 5407
+    },
+    {
+      "mask": 1,
+      "changed": 1,
+      "selected": [
+        "parse_number",
+        "parse_array",
+        "parse_object",
+        "parse_value",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests"
+      ],
+      "full": [
+        "parse_number",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests"
+      ],
+      "selected_failed": [
+        "parse_number",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests"
+      ],
+      "reused_result": [
+        "compare_tests",
+        "old_utils_tests",
+        "parse_number",
+        "print_array",
+        "print_value"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 3.795,
+      "full_s": 0.214,
+      "selected_s": 0.136,
+      "full_bytes": 5810,
+      "selected_bytes": 3891
+    },
+    {
+      "mask": 3,
+      "changed": 2,
+      "selected": [
+        "old_utils_tests",
+        "misc_utils_tests"
+      ],
+      "full": [
+        "parse_number",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests"
+      ],
+      "selected_failed": [
+        "old_utils_tests"
+      ],
+      "reused_result": [
+        "compare_tests",
+        "old_utils_tests",
+        "parse_number",
+        "print_array",
+        "print_value"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 5.368,
+      "full_s": 0.241,
+      "selected_s": 0.033,
+      "full_bytes": 5861,
+      "selected_bytes": 619
+    },
+    {
+      "mask": 2,
+      "changed": 1,
+      "selected": [
+        "parse_number",
+        "parse_array",
+        "parse_object",
+        "parse_value",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests"
+      ],
+      "full": [
+        "old_utils_tests"
+      ],
+      "selected_failed": [
+        "old_utils_tests"
+      ],
+      "reused_result": [
+        "old_utils_tests"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 3.894,
+      "full_s": 0.219,
+      "selected_s": 0.132,
+      "full_bytes": 5460,
+      "selected_bytes": 3541
+    },
+    {
+      "mask": 0,
+      "changed": 2,
+      "selected": [
+        "old_utils_tests",
+        "misc_utils_tests"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 4.199,
+      "full_s": 0.211,
+      "selected_s": 0.033,
+      "full_bytes": 5407,
+      "selected_bytes": 490
+    },
+    {
+      "mask": 3,
+      "changed": 3,
+      "selected": [
+        "parse_number",
+        "parse_array",
+        "parse_object",
+        "parse_value",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests",
+        "misc_utils_tests"
+      ],
+      "full": [
+        "parse_number",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests"
+      ],
+      "selected_failed": [
+        "parse_number",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests"
+      ],
+      "reused_result": [
+        "compare_tests",
+        "old_utils_tests",
+        "parse_number",
+        "print_array",
+        "print_value"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 4.273,
+      "full_s": 0.254,
+      "selected_s": 0.189,
+      "full_bytes": 5861,
+      "selected_bytes": 4089
+    },
+    {
+      "mask": 0,
+      "changed": 3,
+      "selected": [
+        "parse_number",
+        "parse_array",
+        "parse_object",
+        "parse_value",
+        "print_array",
+        "print_value",
+        "compare_tests",
+        "old_utils_tests",
+        "misc_utils_tests"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 4.152,
+      "full_s": 0.219,
+      "selected_s": 0.16,
+      "full_bytes": 5407,
+      "selected_bytes": 3635
+    }
+  ]
+}

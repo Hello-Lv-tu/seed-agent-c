@@ -4,6 +4,7 @@ set -euo pipefail
 root=$1
 [[ $root =~ ^/tmp/seed-lab-[a-zA-Z0-9]+$ && -O $root && ! -L $root ]] || exit 2
 mounts=(--bind "$root/work" /work)
+memory=1073741824
 case $2 in
     snapshot) action=(/bin/bash -ec 'if [[ -L $1 ]]; then exit 1
               elif [[ ! -e $1 ]]; then printf "[file missing]"
@@ -11,6 +12,11 @@ case $2 in
               else exit 1; fi' _ "$3");;
     read)   action=(/usr/bin/cat -- "$3");;
     run)    action=(/bin/bash --noprofile --norc -c "$3");;
+    poly) memory=3221225472
+          mounts+=(--ro-bind "$PWD/build/poly/tools" /opt
+                   --ro-bind "$PWD/build/poly/tools/hosts" /etc/hosts
+                   --ro-bind "$PWD/build/poly/tools/etc/java-17-openjdk" /etc/java-17-openjdk)
+          action=(/bin/bash --noprofile --norc -ec "$3");;
     verify) [[ -d $root/package ]] || exit 2;;
     judge)  mounts=(--ro-bind "$root/work" /work --ro-bind "$root/judge" /judge)
             action=(/bin/bash -ec 'test -f score.c && test ! -L score.c
@@ -27,7 +33,7 @@ if [[ $2 == run && ${SEED_LAB_BRIEF:-0} != 0 && ! -d $root/package ]]; then
     mounts+=(--ro-bind "$root/notes" /journal)
 fi
 exec </dev/null
-exec timeout "${timeout_flags[@]}" -k 2 "$seconds" prlimit --as=1073741824 --cpu="$cpu" --fsize=16777216 --nproc=128 --core=0 -- \
+exec timeout "${timeout_flags[@]}" -k 2 "$seconds" prlimit --as="$memory" --cpu="$cpu" --fsize=16777216 --nproc=128 --core=0 -- \
     bwrap --unshare-all --unshare-user --disable-userns --die-with-parent --new-session \
     --clearenv --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv HOME /tmp \
     --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \

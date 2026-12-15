@@ -1,0 +1,242 @@
+{
+  "groups": {
+    "FromBytes": 3,
+    "FromString": 9,
+    "UnmarshalText": 9,
+    "MarshalBinary": 1,
+    "MarshalText": 1,
+    "FromHexChar": 5,
+    "SQL": 8,
+    "NullUUID": 17,
+    "UUID": 9,
+    "Must": 1,
+    "TimeFromTimestamp": 1,
+    "TimestampFromV1": 1,
+    "TimestampFromV6": 1
+  },
+  "dependencies": {
+    "FromBytes": [],
+    "FromString": [],
+    "UnmarshalText": [],
+    "MarshalBinary": [],
+    "MarshalText": [],
+    "FromHexChar": [],
+    "SQL": [
+      1
+    ],
+    "NullUUID": [
+      1
+    ],
+    "UUID": [
+      0
+    ],
+    "Must": [],
+    "TimeFromTimestamp": [],
+    "TimestampFromV1": [
+      0
+    ],
+    "TimestampFromV6": [
+      0
+    ]
+  },
+  "trace_s": 0.231,
+  "probe_build_s": 12.51,
+  "rows": [
+    {
+      "mask": 0,
+      "changed": 0,
+      "selected": [
+        "FromBytes",
+        "FromString",
+        "UnmarshalText",
+        "MarshalBinary",
+        "MarshalText",
+        "FromHexChar",
+        "SQL",
+        "NullUUID",
+        "UUID",
+        "Must",
+        "TimeFromTimestamp",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.784,
+      "full_s": 0.207,
+      "selected_s": 0.211,
+      "full_bytes": 5345,
+      "selected_bytes": 5345
+    },
+    {
+      "mask": 1,
+      "changed": 1,
+      "selected": [
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "full": [
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "selected_failed": [
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "reused_result": [
+        "TimestampFromV1",
+        "TimestampFromV6",
+        "UUID"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.766,
+      "full_s": 0.212,
+      "selected_s": 0.05,
+      "full_bytes": 5950,
+      "selected_bytes": 1330
+    },
+    {
+      "mask": 3,
+      "changed": 2,
+      "selected": [
+        "SQL",
+        "NullUUID"
+      ],
+      "full": [
+        "SQL",
+        "NullUUID",
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "selected_failed": [
+        "SQL",
+        "NullUUID"
+      ],
+      "reused_result": [
+        "NullUUID",
+        "SQL",
+        "TimestampFromV1",
+        "TimestampFromV6",
+        "UUID"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.753,
+      "full_s": 0.226,
+      "selected_s": 0.036,
+      "full_bytes": 6223,
+      "selected_bytes": 2297
+    },
+    {
+      "mask": 2,
+      "changed": 1,
+      "selected": [
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "full": [
+        "SQL",
+        "NullUUID"
+      ],
+      "selected_failed": [],
+      "reused_result": [
+        "NullUUID",
+        "SQL"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.822,
+      "full_s": 0.214,
+      "selected_s": 0.052,
+      "full_bytes": 5618,
+      "selected_bytes": 725
+    },
+    {
+      "mask": 0,
+      "changed": 2,
+      "selected": [
+        "SQL",
+        "NullUUID"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.376,
+      "full_s": 0.203,
+      "selected_s": 0.033,
+      "full_bytes": 5345,
+      "selected_bytes": 2024
+    },
+    {
+      "mask": 3,
+      "changed": 3,
+      "selected": [
+        "SQL",
+        "NullUUID",
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "full": [
+        "SQL",
+        "NullUUID",
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "selected_failed": [
+        "SQL",
+        "NullUUID",
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "reused_result": [
+        "NullUUID",
+        "SQL",
+        "TimestampFromV1",
+        "TimestampFromV6",
+        "UUID"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.381,
+      "full_s": 0.241,
+      "selected_s": 0.098,
+      "full_bytes": 6223,
+      "selected_bytes": 3627
+    },
+    {
+      "mask": 0,
+      "changed": 3,
+      "selected": [
+        "SQL",
+        "NullUUID",
+        "UUID",
+        "TimestampFromV1",
+        "TimestampFromV6"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.477,
+      "full_s": 0.295,
+      "selected_s": 0.108,
+      "full_bytes": 5345,
+      "selected_bytes": 2749
+    }
+  ]
+}

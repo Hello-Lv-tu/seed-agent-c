@@ -116,3 +116,10 @@ queries-offline:
 
 queries-live: build/seed-lab
 	python3 -B tests/query_trials.py live
+
+.PHONY: poly-setup poly-test
+poly-setup:
+	python3 -B tests/poly-fetch.py
+
+poly-test:
+	python3 -B tests/poly.py ts cpp go js rs c java py

@@ -1,0 +1,253 @@
+{
+  "groups": {
+    "addDays": 5,
+    "subDays": 5,
+    "addWeeks": 5,
+    "subWeeks": 5,
+    "addMonths": 7,
+    "subMonths": 7,
+    "addYears": 7,
+    "subYears": 7,
+    "startOfMonth": 4,
+    "endOfMonth": 6,
+    "isMonday": 4,
+    "isTuesday": 4
+  },
+  "dependencies": {
+    "addDays": [
+      0
+    ],
+    "subDays": [
+      0
+    ],
+    "addWeeks": [
+      0
+    ],
+    "subWeeks": [
+      0
+    ],
+    "addMonths": [],
+    "subMonths": [],
+    "addYears": [
+      1
+    ],
+    "subYears": [
+      1
+    ],
+    "startOfMonth": [],
+    "endOfMonth": [],
+    "isMonday": [],
+    "isTuesday": []
+  },
+  "trace_s": 13.167,
+  "probe_build_s": 0.011,
+  "rows": [
+    {
+      "mask": 0,
+      "changed": 0,
+      "selected": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks",
+        "addMonths",
+        "subMonths",
+        "addYears",
+        "subYears",
+        "startOfMonth",
+        "endOfMonth",
+        "isMonday",
+        "isTuesday"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.01,
+      "full_s": 11.196,
+      "selected_s": 10.566,
+      "full_bytes": 4791,
+      "selected_bytes": 4789
+    },
+    {
+      "mask": 1,
+      "changed": 1,
+      "selected": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks"
+      ],
+      "full": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks"
+      ],
+      "selected_failed": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks"
+      ],
+      "reused_result": [
+        "addDays",
+        "addWeeks",
+        "subDays",
+        "subWeeks"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.009,
+      "full_s": 9.811,
+      "selected_s": 3.231,
+      "full_bytes": 11162,
+      "selected_bytes": 7973
+    },
+    {
+      "mask": 3,
+      "changed": 2,
+      "selected": [
+        "addYears",
+        "subYears"
+      ],
+      "full": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks",
+        "addYears",
+        "subYears"
+      ],
+      "selected_failed": [
+        "addYears",
+        "subYears"
+      ],
+      "reused_result": [
+        "addDays",
+        "addWeeks",
+        "addYears",
+        "subDays",
+        "subWeeks",
+        "subYears"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.009,
+      "full_s": 10.464,
+      "selected_s": 1.742,
+      "full_bytes": 17364,
+      "selected_bytes": 6985
+    },
+    {
+      "mask": 2,
+      "changed": 1,
+      "selected": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks"
+      ],
+      "full": [
+        "addYears",
+        "subYears"
+      ],
+      "selected_failed": [],
+      "reused_result": [
+        "addYears",
+        "subYears"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.009,
+      "full_s": 9.78,
+      "selected_s": 3.752,
+      "full_bytes": 10986,
+      "selected_bytes": 1602
+    },
+    {
+      "mask": 0,
+      "changed": 2,
+      "selected": [
+        "addYears",
+        "subYears"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.008,
+      "full_s": 9.39,
+      "selected_s": 1.679,
+      "full_bytes": 4787,
+      "selected_bytes": 788
+    },
+    {
+      "mask": 3,
+      "changed": 3,
+      "selected": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks",
+        "addYears",
+        "subYears"
+      ],
+      "full": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks",
+        "addYears",
+        "subYears"
+      ],
+      "selected_failed": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks",
+        "addYears",
+        "subYears"
+      ],
+      "reused_result": [
+        "addDays",
+        "addWeeks",
+        "addYears",
+        "subDays",
+        "subWeeks",
+        "subYears"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.008,
+      "full_s": 11.013,
+      "selected_s": 4.853,
+      "full_bytes": 17364,
+      "selected_bytes": 14957
+    },
+    {
+      "mask": 0,
+      "changed": 3,
+      "selected": [
+        "addDays",
+        "subDays",
+        "addWeeks",
+        "subWeeks",
+        "addYears",
+        "subYears"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.008,
+      "full_s": 9.461,
+      "selected_s": 4.69,
+      "full_bytes": 4788,
+      "selected_bytes": 2388
+    }
+  ]
+}

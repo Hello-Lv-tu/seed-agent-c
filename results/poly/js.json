@@ -1,0 +1,173 @@
+{
+  "groups": {
+    "arrays": 31,
+    "chaining": 10,
+    "collections": 43,
+    "utility": 33
+  },
+  "dependencies": {
+    "arrays": [
+      0
+    ],
+    "chaining": [],
+    "collections": [
+      1
+    ],
+    "utility": []
+  },
+  "trace_s": 0.933,
+  "probe_build_s": 0.01,
+  "rows": [
+    {
+      "mask": 0,
+      "changed": 0,
+      "selected": [
+        "arrays",
+        "chaining",
+        "collections",
+        "utility"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.007,
+      "full_s": 1.062,
+      "selected_s": 0.923,
+      "full_bytes": 72,
+      "selected_bytes": 72
+    },
+    {
+      "mask": 1,
+      "changed": 1,
+      "selected": [
+        "arrays"
+      ],
+      "full": [
+        "arrays"
+      ],
+      "selected_failed": [
+        "arrays"
+      ],
+      "reused_result": [
+        "arrays"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.009,
+      "full_s": 0.985,
+      "selected_s": 0.366,
+      "full_bytes": 121,
+      "selected_bytes": 67
+    },
+    {
+      "mask": 3,
+      "changed": 2,
+      "selected": [
+        "collections"
+      ],
+      "full": [
+        "arrays",
+        "collections"
+      ],
+      "selected_failed": [
+        "collections"
+      ],
+      "reused_result": [
+        "arrays",
+        "collections"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.01,
+      "full_s": 1.208,
+      "selected_s": 0.279,
+      "full_bytes": 140,
+      "selected_bytes": 37
+    },
+    {
+      "mask": 2,
+      "changed": 1,
+      "selected": [
+        "arrays"
+      ],
+      "full": [
+        "collections"
+      ],
+      "selected_failed": [],
+      "reused_result": [
+        "collections"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.013,
+      "full_s": 1.158,
+      "selected_s": 0.503,
+      "full_bytes": 91,
+      "selected_bytes": 18
+    },
+    {
+      "mask": 0,
+      "changed": 2,
+      "selected": [
+        "collections"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.01,
+      "full_s": 1.192,
+      "selected_s": 0.272,
+      "full_bytes": 72,
+      "selected_bytes": 18
+    },
+    {
+      "mask": 3,
+      "changed": 3,
+      "selected": [
+        "arrays",
+        "collections"
+      ],
+      "full": [
+        "arrays",
+        "collections"
+      ],
+      "selected_failed": [
+        "arrays",
+        "collections"
+      ],
+      "reused_result": [
+        "arrays",
+        "collections"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.011,
+      "full_s": 1.32,
+      "selected_s": 0.731,
+      "full_bytes": 140,
+      "selected_bytes": 104
+    },
+    {
+      "mask": 0,
+      "changed": 3,
+      "selected": [
+        "arrays",
+        "collections"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 0.011,
+      "full_s": 1.16,
+      "selected_s": 0.895,
+      "full_bytes": 72,
+      "selected_bytes": 36
+    }
+  ]
+}

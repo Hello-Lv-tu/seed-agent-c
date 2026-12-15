@@ -1,0 +1,213 @@
+{
+  "groups": {
+    "binary.Hex": 59,
+    "binary.BinaryCodec": 13,
+    "binary.StringUtils": 22,
+    "binary.Base32": 29,
+    "binary.Base64": 61,
+    "language.Soundex": 31,
+    "language.RefinedSoundex": 10,
+    "language.Metaphone": 34
+  },
+  "dependencies": {
+    "binary.Hex": [
+      0
+    ],
+    "binary.BinaryCodec": [],
+    "binary.StringUtils": [],
+    "binary.Base32": [
+      0
+    ],
+    "binary.Base64": [
+      0
+    ],
+    "language.Soundex": [
+      1
+    ],
+    "language.RefinedSoundex": [],
+    "language.Metaphone": []
+  },
+  "trace_s": 4.133,
+  "probe_build_s": 3.689,
+  "rows": [
+    {
+      "mask": 0,
+      "changed": 0,
+      "selected": [
+        "binary.Hex",
+        "binary.BinaryCodec",
+        "binary.StringUtils",
+        "binary.Base32",
+        "binary.Base64",
+        "language.Soundex",
+        "language.RefinedSoundex",
+        "language.Metaphone"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 2.38,
+      "full_s": 2.701,
+      "selected_s": 3.245,
+      "full_bytes": 1882,
+      "selected_bytes": 1882
+    },
+    {
+      "mask": 1,
+      "changed": 1,
+      "selected": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64"
+      ],
+      "full": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64"
+      ],
+      "selected_failed": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64"
+      ],
+      "reused_result": [
+        "binary.Base32",
+        "binary.Base64",
+        "binary.Hex"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 2.723,
+      "full_s": 2.708,
+      "selected_s": 1.216,
+      "full_bytes": 6522,
+      "selected_bytes": 5397
+    },
+    {
+      "mask": 3,
+      "changed": 2,
+      "selected": [
+        "language.Soundex"
+      ],
+      "full": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64",
+        "language.Soundex"
+      ],
+      "selected_failed": [
+        "language.Soundex"
+      ],
+      "reused_result": [
+        "binary.Base32",
+        "binary.Base64",
+        "binary.Hex",
+        "language.Soundex"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 2.672,
+      "full_s": 2.751,
+      "selected_s": 0.353,
+      "full_bytes": 15587,
+      "selected_bytes": 9295
+    },
+    {
+      "mask": 2,
+      "changed": 1,
+      "selected": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64"
+      ],
+      "full": [
+        "language.Soundex"
+      ],
+      "selected_failed": [],
+      "reused_result": [
+        "language.Soundex"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 2.893,
+      "full_s": 2.902,
+      "selected_s": 1.523,
+      "full_bytes": 10944,
+      "selected_bytes": 756
+    },
+    {
+      "mask": 0,
+      "changed": 2,
+      "selected": [
+        "language.Soundex"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 2.377,
+      "full_s": 2.451,
+      "selected_s": 0.249,
+      "full_bytes": 1881,
+      "selected_bytes": 234
+    },
+    {
+      "mask": 3,
+      "changed": 3,
+      "selected": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64",
+        "language.Soundex"
+      ],
+      "full": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64",
+        "language.Soundex"
+      ],
+      "selected_failed": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64",
+        "language.Soundex"
+      ],
+      "reused_result": [
+        "binary.Base32",
+        "binary.Base64",
+        "binary.Hex",
+        "language.Soundex"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 2.187,
+      "full_s": 1.975,
+      "selected_s": 1.242,
+      "full_bytes": 15583,
+      "selected_bytes": 14693
+    },
+    {
+      "mask": 0,
+      "changed": 3,
+      "selected": [
+        "binary.Hex",
+        "binary.Base32",
+        "binary.Base64",
+        "language.Soundex"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 1.972,
+      "full_s": 2.044,
+      "selected_s": 1.167,
+      "full_bytes": 1881,
+      "selected_bytes": 992
+    }
+  ]
+}

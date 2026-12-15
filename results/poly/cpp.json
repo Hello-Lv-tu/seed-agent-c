@@ -1,0 +1,225 @@
+{
+  "groups": {
+    "itoa": 4,
+    "dtoa": 2,
+    "biginteger": 6,
+    "stringbuffer": 8,
+    "strfunc": 1,
+    "writer": 27,
+    "prettywriter": 7,
+    "encodings": 4
+  },
+  "dependencies": {
+    "itoa": [
+      0
+    ],
+    "dtoa": [
+      1
+    ],
+    "biginteger": [],
+    "stringbuffer": [],
+    "strfunc": [],
+    "writer": [
+      0,
+      1
+    ],
+    "prettywriter": [
+      0,
+      1
+    ],
+    "encodings": []
+  },
+  "trace_s": 0.67,
+  "probe_build_s": 26.321,
+  "rows": [
+    {
+      "mask": 0,
+      "changed": 0,
+      "selected": [
+        "itoa",
+        "dtoa",
+        "biginteger",
+        "stringbuffer",
+        "strfunc",
+        "writer",
+        "prettywriter",
+        "encodings"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 19.521,
+      "full_s": 0.561,
+      "selected_s": 0.549,
+      "full_bytes": 7360,
+      "selected_bytes": 7360
+    },
+    {
+      "mask": 1,
+      "changed": 1,
+      "selected": [
+        "itoa",
+        "writer",
+        "prettywriter"
+      ],
+      "full": [
+        "itoa",
+        "writer",
+        "prettywriter"
+      ],
+      "selected_failed": [
+        "itoa",
+        "writer",
+        "prettywriter"
+      ],
+      "reused_result": [
+        "itoa",
+        "prettywriter",
+        "writer"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 18.155,
+      "full_s": 0.436,
+      "selected_s": 0.051,
+      "full_bytes": 22366,
+      "selected_bytes": 18945
+    },
+    {
+      "mask": 3,
+      "changed": 2,
+      "selected": [
+        "dtoa",
+        "writer",
+        "prettywriter"
+      ],
+      "full": [
+        "itoa",
+        "dtoa",
+        "writer",
+        "prettywriter"
+      ],
+      "selected_failed": [
+        "dtoa",
+        "writer",
+        "prettywriter"
+      ],
+      "reused_result": [
+        "dtoa",
+        "itoa",
+        "prettywriter",
+        "writer"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 11.876,
+      "full_s": 0.352,
+      "selected_s": 0.037,
+      "full_bytes": 23322,
+      "selected_bytes": 18653
+    },
+    {
+      "mask": 2,
+      "changed": 1,
+      "selected": [
+        "itoa",
+        "writer",
+        "prettywriter"
+      ],
+      "full": [
+        "dtoa",
+        "writer"
+      ],
+      "selected_failed": [
+        "writer"
+      ],
+      "reused_result": [
+        "dtoa",
+        "writer"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 10.039,
+      "full_s": 0.304,
+      "selected_s": 0.032,
+      "full_bytes": 8366,
+      "selected_bytes": 4272
+    },
+    {
+      "mask": 0,
+      "changed": 2,
+      "selected": [
+        "dtoa",
+        "writer",
+        "prettywriter"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 8.817,
+      "full_s": 0.318,
+      "selected_s": 0.029,
+      "full_bytes": 7359,
+      "selected_bytes": 3845
+    },
+    {
+      "mask": 3,
+      "changed": 3,
+      "selected": [
+        "itoa",
+        "dtoa",
+        "writer",
+        "prettywriter"
+      ],
+      "full": [
+        "itoa",
+        "dtoa",
+        "writer",
+        "prettywriter"
+      ],
+      "selected_failed": [
+        "itoa",
+        "dtoa",
+        "writer",
+        "prettywriter"
+      ],
+      "reused_result": [
+        "dtoa",
+        "itoa",
+        "prettywriter",
+        "writer"
+      ],
+      "missed": [],
+      "stale": [],
+      "build_s": 8.584,
+      "full_s": 0.28,
+      "selected_s": 0.038,
+      "full_bytes": 23321,
+      "selected_bytes": 20382
+    },
+    {
+      "mask": 0,
+      "changed": 3,
+      "selected": [
+        "itoa",
+        "dtoa",
+        "writer",
+        "prettywriter"
+      ],
+      "full": [],
+      "selected_failed": [],
+      "reused_result": [],
+      "missed": [],
+      "stale": [],
+      "build_s": 8.937,
+      "full_s": 0.265,
+      "selected_s": 0.035,
+      "full_bytes": 7358,
+      "selected_bytes": 4419
+    }
+  ]
+}
